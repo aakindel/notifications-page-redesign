@@ -1,0 +1,336 @@
+{
+  "rules": {
+    "shadcn/no-restyle": [
+      "error",
+      {
+        "allow": ["layout"],
+        "message": {
+          "spacing": "{{className}} is not allowed on {{component}}. Use a size: {{sizes|none defined}}. Do not add padding or height on the component.",
+          "shape": "{{className}} is not allowed on {{component}}. Do not change radius on the component.",
+          "color": "{{className}} is not allowed on {{component}}. Use a variant: {{variants|none defined}}.",
+          "typography": "{{className}} is not allowed on {{component}}. Use a variant: {{variants|none defined}}.",
+          "effects": "{{className}} is not allowed on {{component}}. Use a variant: {{variants|none defined}}.",
+          "default": "{{className}} is not allowed on {{component}}. Use a variant: {{variants|none defined}}."
+        },
+        "contracts": [
+          {
+            "pattern": "^(CardTitle|CardDescription)$",
+            "allow": ["layout", "typography"]
+          },
+          {
+            "pattern": "^(FieldGroup|Card|CardHeader|CardContent|CardFooter)$",
+            "allow": ["layout", "spacing"]
+          },
+          {
+            "pattern": "^(SidebarGroup|SidebarHeader|SidebarFooter|SidebarContent|SidebarMenu|SidebarInset|CollapsibleContent|PopoverContent)$",
+            "allow": ["layout", "spacing"]
+          },
+          {
+            "pattern": "^(Button|IconButton|XIconButton|TooltipButton|TooltipIconButton)$",
+            "allow": ["layout"],
+            "deny": ["h-*", "min-h-*", "max-h-*", "size-*"],
+            "message": {
+              "spacing": "{{className}} is not allowed on {{component}}. Use a size: {{sizes|none defined}}. New treatments require a current page use. To change padding, rebind the variable in components/alignment/variables/_button.ts.",
+              "shape": "{{className}} is not allowed on {{component}}. Rebind --ui-button-radius in components/alignment/variables/_button.ts."
+            }
+          },
+          {
+            "pattern": "^(Input|InputGroup|InputGroupInput|InputGroupButton)$",
+            "allow": ["layout"],
+            "deny": ["h-*", "min-h-*", "max-h-*", "size-*"],
+            "message": {
+              "spacing": "{{className}} is not allowed on {{component}}. This component owns its geometry. Use its existing supported treatment. If the current page needs different geometry, update the owning component and alignment variables.",
+              "layout": "{{className}} is not allowed on {{component}}. This component owns its geometry. Use its existing supported treatment. If the current page needs different geometry, update the owning component and alignment variables.",
+              "default": "{{className}} is not allowed on {{component}}. This component owns its geometry. Use its existing supported treatment. If the current page needs different geometry, update the owning component and alignment variables.",
+              "shape": "{{className}} is not allowed on {{component}}. Rebind --ui-input-radius in components/alignment/variables/_input.ts."
+            }
+          },
+          {
+            "pattern": "^Badge$",
+            "allow": ["layout"],
+            "deny": ["h-*", "min-h-*", "max-h-*", "size-*"],
+            "message": {
+              "spacing": "{{className}} is not allowed on Badge. Use a size: {{sizes|none defined}}. New treatments require a current page use. To change padding, rebind the variable in components/alignment/variables/_badge.ts.",
+              "shape": "{{className}} is not allowed on Badge. Rebind --ui-badge-radius in components/alignment/variables/_badge.ts."
+            }
+          },
+          {
+            "pattern": "^SelectTrigger$",
+            "allow": ["layout"],
+            "deny": ["h-*", "min-h-*", "max-h-*", "size-*"],
+            "message": {
+              "spacing": "{{className}} is not allowed on SelectTrigger. Use a size: {{sizes|none defined}}. New treatments require a current page use. To change padding, rebind the variable in components/alignment/variables/_select.ts.",
+              "shape": "{{className}} is not allowed on SelectTrigger. Rebind --ui-select-radius in components/alignment/variables/_select.ts."
+            }
+          },
+          {
+            "pattern": "^(TabsList|TabsTrigger|TabsIndicator)$",
+            "allow": ["layout"],
+            "deny": ["h-*", "min-h-*", "max-h-*", "size-*"],
+            "message": {
+              "spacing": "{{className}} is not allowed on {{component}}. Choose size on TabsList. Change supported geometry in components/alignment/variables/_tabs.ts.",
+              "layout": "{{className}} is not allowed on {{component}}. Choose size on TabsList. Change supported geometry in components/alignment/variables/_tabs.ts.",
+              "shape": "{{className}} is not allowed on {{component}}. Update the owning tabs alignment treatment in components/alignment/variables/_tabs.ts.",
+              "color": "{{className}} is not allowed on {{component}}. Choose variant on TabsList.",
+              "typography": "{{className}} is not allowed on {{component}}. Choose variant on TabsList.",
+              "effects": "{{className}} is not allowed on {{component}}. Choose variant on TabsList.",
+              "default": "{{className}} is not allowed on {{component}}. Choose variant on TabsList."
+            }
+          },
+          {
+            "pattern": "^Tabs$",
+            "allow": ["layout"]
+          },
+          {
+            "pattern": "^TabsContent$",
+            "allow": ["layout", "spacing"]
+          },
+          {
+            "pattern": "^CodeExplorer$",
+            "allow": ["layout"],
+            "message": {
+              "spacing": "{{className}} is not allowed on CodeExplorer. Use size for density and the height, minHeight, and maxHeight props for content sizing. Change supported geometry in components/alignment/variables/_code-explorer.ts.",
+              "layout": "{{className}} is not allowed on CodeExplorer. Use size for density and the height, minHeight, and maxHeight props for content sizing. Change supported geometry in components/alignment/variables/_code-explorer.ts.",
+              "shape": "{{className}} is not allowed on CodeExplorer. Change supported geometry in components/alignment/variables/_code-explorer.ts.",
+              "color": "{{className}} is not allowed on CodeExplorer. Use supported component composition for optional content.",
+              "typography": "{{className}} is not allowed on CodeExplorer. Use supported component composition for optional content.",
+              "effects": "{{className}} is not allowed on CodeExplorer. Use supported component composition for optional content.",
+              "default": "{{className}} is not allowed on CodeExplorer. Use size for density. Change supported geometry in components/alignment/variables/_code-explorer.ts."
+            }
+          },
+          {
+            "pattern": "^(CodeExplorerMain|CodeExplorerContent)$",
+            "allow": ["layout"],
+            "message": {
+              "spacing": "{{className}} is not allowed on {{component}}. Use the height, minHeight, and maxHeight props on CodeExplorer. Change supported geometry in components/alignment/variables/_code-explorer.ts.",
+              "layout": "{{className}} is not allowed on {{component}}. Use the height, minHeight, and maxHeight props on CodeExplorer. Change supported geometry in components/alignment/variables/_code-explorer.ts.",
+              "shape": "{{className}} is not allowed on {{component}}. Change supported geometry in components/alignment/variables/_code-explorer.ts.",
+              "color": "{{className}} is not allowed on {{component}}. Use supported component composition for optional content.",
+              "typography": "{{className}} is not allowed on {{component}}. Use supported component composition for optional content.",
+              "effects": "{{className}} is not allowed on {{component}}. Use supported component composition for optional content.",
+              "default": "{{className}} is not allowed on {{component}}. Use supported component composition for optional content. Change supported geometry in components/alignment/variables/_code-explorer.ts."
+            }
+          },
+          {
+            "pattern": "^CodeExplorerSidebar$",
+            "allow": ["layout"],
+            "deny": ["w-*", "min-w-*", "max-w-*"],
+            "message": {
+              "spacing": "{{className}} is not allowed on CodeExplorerSidebar. Sidebar width is component-owned. Change supported geometry in components/alignment/variables/_code-explorer.ts.",
+              "layout": "{{className}} is not allowed on CodeExplorerSidebar. Sidebar width is component-owned. Change supported geometry in components/alignment/variables/_code-explorer.ts.",
+              "shape": "{{className}} is not allowed on CodeExplorerSidebar. Change supported geometry in components/alignment/variables/_code-explorer.ts.",
+              "color": "{{className}} is not allowed on CodeExplorerSidebar.",
+              "typography": "{{className}} is not allowed on CodeExplorerSidebar.",
+              "effects": "{{className}} is not allowed on CodeExplorerSidebar.",
+              "default": "{{className}} is not allowed on CodeExplorerSidebar. Change supported geometry in components/alignment/variables/_code-explorer.ts."
+            }
+          },
+          {
+            "pattern": "^(CodeExplorerHeader|CodeExplorerActions)$",
+            "allow": ["layout"],
+            "deny": ["h-*", "min-h-*", "max-h-*", "size-*"],
+            "message": {
+              "spacing": "{{className}} is not allowed on {{component}}. Use size on CodeExplorer. Change supported geometry in components/alignment/variables/_code-explorer.ts.",
+              "layout": "{{className}} is not allowed on {{component}}. Use size on CodeExplorer. Change supported geometry in components/alignment/variables/_code-explorer.ts.",
+              "shape": "{{className}} is not allowed on {{component}}. Change supported geometry in components/alignment/variables/_code-explorer.ts.",
+              "color": "{{className}} is not allowed on {{component}}.",
+              "typography": "{{className}} is not allowed on {{component}}.",
+              "effects": "{{className}} is not allowed on {{component}}.",
+              "default": "{{className}} is not allowed on {{component}}. Use size on CodeExplorer. Change supported geometry in components/alignment/variables/_code-explorer.ts."
+            }
+          },
+          {
+            "pattern": "^CodeExplorerTabs$",
+            "allow": ["layout"],
+            "deny": ["h-*", "min-h-*", "max-h-*", "size-*"],
+            "message": {
+              "spacing": "{{className}} is not allowed on CodeExplorerTabs. Use size on CodeExplorer. Change supported geometry in components/alignment/variables/_code-explorer.ts.",
+              "layout": "{{className}} is not allowed on CodeExplorerTabs. Use size on CodeExplorer. Change supported geometry in components/alignment/variables/_code-explorer.ts.",
+              "shape": "{{className}} is not allowed on CodeExplorerTabs. Change supported geometry in components/alignment/variables/_tabs.ts.",
+              "color": "{{className}} is not allowed on CodeExplorerTabs.",
+              "typography": "{{className}} is not allowed on CodeExplorerTabs.",
+              "effects": "{{className}} is not allowed on CodeExplorerTabs.",
+              "default": "{{className}} is not allowed on CodeExplorerTabs. Use size on CodeExplorer."
+            }
+          },
+          {
+            "pattern": "^(CodeExplorerSidebarTrigger|CodeExplorerDownloadButton)$",
+            "allow": ["layout"],
+            "deny": ["h-*", "min-h-*", "max-h-*", "size-*"],
+            "message": {
+              "spacing": "{{className}} is not allowed on {{component}}. Use size on CodeExplorer. Change supported geometry in components/alignment/variables/_code-explorer.ts.",
+              "layout": "{{className}} is not allowed on {{component}}. Use size on CodeExplorer. Change supported geometry in components/alignment/variables/_code-explorer.ts.",
+              "shape": "{{className}} is not allowed on {{component}}. Change supported geometry in components/alignment/variables/_code-explorer.ts.",
+              "color": "{{className}} is not allowed on {{component}}.",
+              "typography": "{{className}} is not allowed on {{component}}.",
+              "effects": "{{className}} is not allowed on {{component}}.",
+              "default": "{{className}} is not allowed on {{component}}. Use size on CodeExplorer. Change supported geometry in components/alignment/variables/_code-explorer.ts."
+            }
+          },
+          {
+            "pattern": "^CodeExplorerEmpty$",
+            "allow": ["layout"],
+            "message": {
+              "spacing": "{{className}} is not allowed on CodeExplorerEmpty. Change supported geometry in components/alignment/variables/_code-explorer.ts.",
+              "layout": "{{className}} is not allowed on CodeExplorerEmpty. Use surrounding layout, not internal styling overrides.",
+              "shape": "{{className}} is not allowed on CodeExplorerEmpty. Change supported geometry in components/alignment/variables/_code-explorer.ts.",
+              "color": "{{className}} is not allowed on CodeExplorerEmpty.",
+              "typography": "{{className}} is not allowed on CodeExplorerEmpty.",
+              "effects": "{{className}} is not allowed on CodeExplorerEmpty.",
+              "default": "{{className}} is not allowed on CodeExplorerEmpty. Change supported geometry in components/alignment/variables/_code-explorer.ts."
+            }
+          },
+          {
+            "pattern": "^DemoViewer$",
+            "allow": ["layout"],
+            "message": {
+              "spacing": "{{className}} is not allowed on {{component}}. Use viewerHeight, viewerMinWidth, viewerInitialWidth, viewerMaxWidth, handleWidth, codeHeight, codeMinHeight, and codeMaxHeight. Change supported geometry in components/alignment/variables/_demo-viewer.ts.",
+              "layout": "{{className}} is not allowed on {{component}}. Use viewerHeight, viewerMinWidth, viewerInitialWidth, viewerMaxWidth, handleWidth, codeHeight, codeMinHeight, and codeMaxHeight. Change supported geometry in components/alignment/variables/_demo-viewer.ts.",
+              "shape": "{{className}} is not allowed on {{component}}. Change supported geometry in components/alignment/variables/_demo-viewer.ts.",
+              "color": "{{className}} is not allowed on {{component}}. Use iframeBackgroundColor, loadingCover, or sidebar for supported presentation changes.",
+              "typography": "{{className}} is not allowed on {{component}}. Use iframeBackgroundColor, loadingCover, or sidebar for supported presentation changes.",
+              "effects": "{{className}} is not allowed on {{component}}. Use iframeBackgroundColor, loadingCover, or sidebar for supported presentation changes.",
+              "default": "{{className}} is not allowed on {{component}}. Use viewerHeight, viewerMinWidth, viewerInitialWidth, viewerMaxWidth, handleWidth, codeHeight, codeMinHeight, and codeMaxHeight. Change supported geometry in components/alignment/variables/_demo-viewer.ts."
+            },
+            "deny": ["h-*", "min-h-*", "max-h-*", "size-*"]
+          },
+          {
+            "pattern": "^DemoViewerTopbar$",
+            "allow": ["layout"],
+            "deny": [
+              "h-*",
+              "min-h-*",
+              "max-h-*",
+              "size-*",
+              "gap-*",
+              "gap-x-*",
+              "gap-y-*"
+            ],
+            "message": {
+              "spacing": "{{className}} is not allowed on {{component}}. Header spacing and title typography belong to components/alignment/variables/_demo-viewer.ts. Buttons and tabs keep their supported sizes.",
+              "layout": "{{className}} is not allowed on {{component}}. Header spacing and title typography belong to components/alignment/variables/_demo-viewer.ts. Buttons and tabs keep their supported sizes.",
+              "shape": "{{className}} is not allowed on {{component}}. Header spacing and title typography belong to components/alignment/variables/_demo-viewer.ts. Buttons and tabs keep their supported sizes.",
+              "color": "{{className}} is not allowed on {{component}}. Header spacing and title typography belong to components/alignment/variables/_demo-viewer.ts. Buttons and tabs keep their supported sizes.",
+              "typography": "{{className}} is not allowed on {{component}}. Header spacing and title typography belong to components/alignment/variables/_demo-viewer.ts. Buttons and tabs keep their supported sizes.",
+              "effects": "{{className}} is not allowed on {{component}}. Header spacing and title typography belong to components/alignment/variables/_demo-viewer.ts. Buttons and tabs keep their supported sizes.",
+              "default": "{{className}} is not allowed on {{component}}. Header spacing and title typography belong to components/alignment/variables/_demo-viewer.ts. Buttons and tabs keep their supported sizes."
+            }
+          },
+          {
+            "pattern": "^DemoViewerContent$",
+            "allow": ["layout"],
+            "deny": [
+              "h-*",
+              "min-h-*",
+              "max-h-*",
+              "size-*",
+              "w-*",
+              "min-w-*",
+              "max-w-*"
+            ],
+            "message": {
+              "spacing": "{{className}} is not allowed on {{component}}. Set viewerHeight, viewerMinWidth, viewerInitialWidth, and viewerMaxWidth on DemoViewer. Frame geometry belongs to components/alignment/variables/_demo-viewer.ts.",
+              "layout": "{{className}} is not allowed on {{component}}. Set viewerHeight, viewerMinWidth, viewerInitialWidth, and viewerMaxWidth on DemoViewer. Frame geometry belongs to components/alignment/variables/_demo-viewer.ts.",
+              "shape": "{{className}} is not allowed on {{component}}. Set viewerHeight, viewerMinWidth, viewerInitialWidth, and viewerMaxWidth on DemoViewer. Frame geometry belongs to components/alignment/variables/_demo-viewer.ts.",
+              "color": "{{className}} is not allowed on {{component}}. Set viewerHeight, viewerMinWidth, viewerInitialWidth, and viewerMaxWidth on DemoViewer. Frame geometry belongs to components/alignment/variables/_demo-viewer.ts.",
+              "typography": "{{className}} is not allowed on {{component}}. Set viewerHeight, viewerMinWidth, viewerInitialWidth, and viewerMaxWidth on DemoViewer. Frame geometry belongs to components/alignment/variables/_demo-viewer.ts.",
+              "effects": "{{className}} is not allowed on {{component}}. Set viewerHeight, viewerMinWidth, viewerInitialWidth, and viewerMaxWidth on DemoViewer. Frame geometry belongs to components/alignment/variables/_demo-viewer.ts.",
+              "default": "{{className}} is not allowed on {{component}}. Set viewerHeight, viewerMinWidth, viewerInitialWidth, and viewerMaxWidth on DemoViewer. Frame geometry belongs to components/alignment/variables/_demo-viewer.ts."
+            }
+          },
+          {
+            "pattern": "^ViewerResizeHandle$",
+            "allow": ["layout"],
+            "deny": [
+              "h-*",
+              "min-h-*",
+              "max-h-*",
+              "size-*",
+              "w-*",
+              "min-w-*",
+              "max-w-*"
+            ],
+            "message": {
+              "spacing": "{{className}} is not allowed on {{component}}. Set handleWidth on DemoViewer so the hit area and resize bounds agree. Grip geometry belongs to components/alignment/variables/_demo-viewer.ts.",
+              "layout": "{{className}} is not allowed on {{component}}. Set handleWidth on DemoViewer so the hit area and resize bounds agree. Grip geometry belongs to components/alignment/variables/_demo-viewer.ts.",
+              "shape": "{{className}} is not allowed on {{component}}. Set handleWidth on DemoViewer so the hit area and resize bounds agree. Grip geometry belongs to components/alignment/variables/_demo-viewer.ts.",
+              "color": "{{className}} is not allowed on {{component}}. Set handleWidth on DemoViewer so the hit area and resize bounds agree. Grip geometry belongs to components/alignment/variables/_demo-viewer.ts.",
+              "typography": "{{className}} is not allowed on {{component}}. Set handleWidth on DemoViewer so the hit area and resize bounds agree. Grip geometry belongs to components/alignment/variables/_demo-viewer.ts.",
+              "effects": "{{className}} is not allowed on {{component}}. Set handleWidth on DemoViewer so the hit area and resize bounds agree. Grip geometry belongs to components/alignment/variables/_demo-viewer.ts.",
+              "default": "{{className}} is not allowed on {{component}}. Set handleWidth on DemoViewer so the hit area and resize bounds agree. Grip geometry belongs to components/alignment/variables/_demo-viewer.ts."
+            }
+          },
+          {
+            "pattern": "^DemoViewerFullscreenBottombar$",
+            "allow": ["layout"],
+            "deny": [
+              "h-*",
+              "min-h-*",
+              "max-h-*",
+              "size-*",
+              "gap-*",
+              "gap-x-*",
+              "gap-y-*"
+            ],
+            "message": {
+              "spacing": "{{className}} is not allowed on {{component}}. The bar is content sized. Padding and title typography belong to components/alignment/variables/_demo-viewer.ts.",
+              "layout": "{{className}} is not allowed on {{component}}. The bar is content sized. Padding and title typography belong to components/alignment/variables/_demo-viewer.ts.",
+              "shape": "{{className}} is not allowed on {{component}}. The bar is content sized. Padding and title typography belong to components/alignment/variables/_demo-viewer.ts.",
+              "color": "{{className}} is not allowed on {{component}}. The bar is content sized. Padding and title typography belong to components/alignment/variables/_demo-viewer.ts.",
+              "typography": "{{className}} is not allowed on {{component}}. The bar is content sized. Padding and title typography belong to components/alignment/variables/_demo-viewer.ts.",
+              "effects": "{{className}} is not allowed on {{component}}. The bar is content sized. Padding and title typography belong to components/alignment/variables/_demo-viewer.ts.",
+              "default": "{{className}} is not allowed on {{component}}. The bar is content sized. Padding and title typography belong to components/alignment/variables/_demo-viewer.ts."
+            }
+          }
+        ]
+      }
+    ],
+    "shadcn/no-arbitrary-values": [
+      "error",
+      {
+        "allow": ["layout", "typography", "effects", "motion"],
+        "message": "{{className}} uses an arbitrary value. Use a theme token or an alignment variable in components/alignment/variables."
+      }
+    ],
+    "shadcn/no-raw-colors": "warn"
+  },
+  "overrides": [
+    {
+      "files": [
+        "components/ui/**",
+        "components/alignment/**",
+        "components/app-components/**",
+        "components/theme-toggle.tsx",
+        "components/shared-table-components/**",
+        "components/multi-select/**",
+        "components/demo-components/**",
+        "components/icons/**",
+        "components/code-explorer/**",
+        "components/demo-viewer/**"
+      ],
+      "rules": {
+        "shadcn/no-restyle": "off",
+        "shadcn/no-arbitrary-values": "off"
+      }
+    },
+    {
+      "files": [
+        "app/(library)/**",
+        "app/(_misc)/**",
+        "public/sidebar-animations/**"
+      ],
+      "rules": {
+        "shadcn/no-restyle": "off"
+      }
+    },
+    {
+      "files": [
+        "app/(_misc)/misc/_demos/demo-viewer-*.tsx",
+        "app/(_misc)/misc/demo-viewer-preview/**"
+      ],
+      "rules": {
+        "shadcn/no-restyle": "error"
+      }
+    }
+  ]
+}
