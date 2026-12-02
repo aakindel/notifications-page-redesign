@@ -1,14 +1,17 @@
 import { Bell } from "lucide-react";
 import { cn } from "@/utils";
+import { ConditionalRender } from "@/components/conditional-render";
 import { notificationButtonBase } from "./notification-button";
 import { type Notification } from "./notifications-data";
 
 /* The date heading sits above its card, with the card header's padding and
-   type. */
+   type. ml-px matches the card's 1px border, so the date lines up with the
+   bell. At 350px and narrower the bell moves below the text, so the heading
+   keeps its spacing there. */
 const DateHeading = ({ children }: { children: string }) => {
   return (
     <div className="flex flex-wrap items-start justify-between gap-4 px-5 py-5 sm:px-6">
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 min-[351px]:ml-px">
         <div
           role="heading"
           aria-level={2}
@@ -50,9 +53,21 @@ const NotificationText = ({
           unread ? "font-semibold" : "font-medium"
         )}
       >
+        {/* Bold text and the tint show unread visually; this says it to
+            screen readers. */}
+        <ConditionalRender condition={unread}>
+          <span className="sr-only">Unread: </span>
+        </ConditionalRender>
         {title}
       </p>
-      <p className="text-muted-foreground text-xs leading-relaxed">
+      {/* The unread tint lowers the muted text's contrast below 4.5:1, so
+          unread descriptions go darker. */}
+      <p
+        className={cn(
+          "text-xs leading-relaxed",
+          unread ? "text-foreground/65" : "text-muted-foreground"
+        )}
+      >
         {description}
       </p>
     </div>
@@ -60,9 +75,10 @@ const NotificationText = ({
 };
 
 /* Ghost Open button: the reference Co-owner pill's light green background
-   replaces the underline. */
+   replaces the underline. It marks the notification read rather than going
+   anywhere, so it's a button, named after its notification. */
 const OpenButton = ({
-  notification: { id },
+  notification: { id, title },
   onOpen,
 }: {
   notification: Notification;
@@ -70,9 +86,11 @@ const OpenButton = ({
 }) => {
   return (
     <div className="order-3 flex shrink-0 flex-col items-end gap-1 min-[351px]:order-0 min-[351px]:self-center">
-      <a
-        href="#"
+      <button
+        type="button"
         data-slot="button"
+        data-open-id={id}
+        aria-label={`Open ${title}`}
         className={cn(
           notificationButtonBase,
           "text-brand-green h-8 rounded-full border-transparent px-3 hover:bg-[rgb(from_var(--brand-green)_r_g_b/0.1)]"
@@ -80,7 +98,7 @@ const OpenButton = ({
         onClick={() => onOpen(id)}
       >
         Open
-      </a>
+      </button>
     </div>
   );
 };

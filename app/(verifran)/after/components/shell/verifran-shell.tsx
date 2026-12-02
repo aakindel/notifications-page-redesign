@@ -5,14 +5,24 @@ import { PanelLeft } from "lucide-react";
 import { cn } from "@/utils";
 import { shellButtonBase } from "./shell-button";
 import { SidebarPanel } from "./sidebar-panel";
+import { SkipLink } from "./skip-link";
 import { TopBar } from "./top-bar";
 
-const CollapseButton = ({ onToggle }: { onToggle: () => void }) => {
+const CONTENT_ID = "content";
+
+const CollapseButton = ({
+  collapsed,
+  onToggle,
+}: {
+  collapsed: boolean;
+  onToggle: () => void;
+}) => {
   return (
     <button
       type="button"
       data-slot="sidebar-trigger"
       data-sidebar="trigger"
+      aria-expanded={!collapsed}
       className={cn(
         shellButtonBase,
         "rounded-control text-sidebar-foreground/60 hover:bg-sidebar-accent/40 hover:text-sidebar-foreground size-9 justify-center gap-2 border-transparent p-0 text-sm font-semibold"
@@ -43,6 +53,7 @@ export const VerifranShell = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <div className="verifran-root" ref={setRoot}>
+      <SkipLink targetId={CONTENT_ID} />
       <div
         data-slot="sidebar-wrapper"
         className="group/sidebar-wrapper flex min-h-svh w-full"
@@ -78,6 +89,7 @@ export const VerifranShell = ({ children }: { children: React.ReactNode }) => {
               portalContainer={root}
               headerAction={
                 <CollapseButton
+                  collapsed={collapsed}
                   onToggle={() => setCollapsed((current) => !current)}
                 />
               }
@@ -95,7 +107,13 @@ export const VerifranShell = ({ children }: { children: React.ReactNode }) => {
                 toggleGroup={toggleGroup}
                 portalContainer={root}
               />
-              <div className="min-w-0 flex-1">{children}</div>
+              <div
+                id={CONTENT_ID}
+                tabIndex={-1}
+                className="min-w-0 flex-1 outline-none"
+              >
+                {children}
+              </div>
             </div>
           </div>
         </main>

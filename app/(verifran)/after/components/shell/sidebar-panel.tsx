@@ -52,8 +52,12 @@ const SidebarHeader = ({ action }: { action: React.ReactNode }) => {
 };
 
 // Group labels sit a step dimmer than the links' 70% text, like Notion's
-// section headers. The collapsed sidebar fades the label out, so inert keeps
-// it out of the tab order and the accessibility tree too.
+// section headers, with the links' radius at 32px tall. The collapsed sidebar
+// fades the label out, so inert keeps it out of the tab order and the
+// accessibility tree too, and -mt-9 pulls it 4px past its own height, as the
+// 28px label's -mt-8 did, so the icon rail doesn't move. Its hit area reaches
+// 2px into the 4px gap below to meet the first link's; the space above,
+// between groups, stays dead.
 const SidebarGroupLabel = ({
   title,
   open,
@@ -72,7 +76,7 @@ const SidebarGroupLabel = ({
       inert={collapsed}
       data-slot="sidebar-group-label"
       data-sidebar="group-label"
-      className="text-2xs tracking-eyebrow text-sidebar-foreground/50 ring-sidebar-ring duration-normal hover:bg-sidebar-accent/40 hover:text-sidebar-foreground/50 focus-visible:text-sidebar-foreground/50 flex h-7 w-full shrink-0 items-center justify-between rounded-sm px-3 font-semibold uppercase outline-2 outline-offset-2 outline-transparent transition-[margin,opacity] ease-linear group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0"
+      className="text-2xs tracking-eyebrow text-sidebar-foreground/50 ring-sidebar-ring duration-normal hover:bg-sidebar-accent/40 hover:text-sidebar-foreground/50 focus-visible:text-sidebar-foreground/50 hit-area-b-0.5 rounded-control flex h-8 w-full shrink-0 items-center justify-between px-3 font-semibold uppercase outline-2 outline-offset-2 outline-transparent transition-[margin,opacity] ease-linear group-data-[collapsible=icon]:-mt-9 group-data-[collapsible=icon]:opacity-0 focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0"
       onClick={onToggle}
     >
       <span>{title}</span>
@@ -86,7 +90,8 @@ const SidebarGroupLabel = ({
   );
 };
 
-// Sits left of the Presence chevron.
+// Sits left of the Presence chevron. Its hit area reaches 4px past each edge,
+// to 28px.
 const QrAction = () => {
   return (
     <button
@@ -94,7 +99,7 @@ const QrAction = () => {
       data-sidebar="group-action"
       aria-label="Show brand profile QR"
       title="Show brand profile QR"
-      className="text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground absolute top-2.5 right-10 flex aspect-square w-5 items-center justify-center rounded-sm p-0 outline-2 outline-offset-2 outline-transparent transition-transform group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 focus-visible:ring-2 md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0"
+      className="text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground absolute top-3 right-10 flex aspect-square w-5 items-center justify-center rounded-sm p-0 outline-2 outline-offset-2 outline-transparent transition-transform group-data-[collapsible=icon]:hidden after:absolute after:-inset-1 focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0"
     >
       <QrCode />
     </button>
@@ -118,7 +123,7 @@ const SidebarGroup = ({
     <div
       data-slot="sidebar-group"
       data-sidebar="group"
-      className="relative flex w-full min-w-0 flex-col px-2 py-1.5"
+      className="relative flex w-full min-w-0 flex-col gap-1 px-2 py-1.5 group-data-[collapsible=icon]:gap-0"
     >
       <SidebarGroupLabel
         title={group.title}
@@ -181,7 +186,7 @@ const AccountButton = () => {
     <button
       type="button"
       aria-label="Account menu"
-      className="hover:bg-sidebar-accent/40 focus-visible:ring-sidebar-ring flex w-full items-center gap-2.5 rounded-md py-1.5 pr-2 pl-1 text-left outline-2 outline-offset-2 outline-transparent transition-colors group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0 focus-visible:ring-2"
+      className="hover:bg-sidebar-accent/40 focus-visible:ring-sidebar-ring flex w-full items-center gap-2.5 rounded-md px-2 py-1.5 text-left outline-2 outline-offset-2 outline-transparent transition-colors group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0 focus-visible:ring-2"
     >
       <span className="flex shrink-0">
         <div className="bg-secondary text-2xs text-secondary-foreground flex size-8 shrink-0 items-center justify-center rounded-full font-semibold">
@@ -213,9 +218,7 @@ const SidebarFooter = () => {
     >
       {/* Jump to shows only from 2xl up, and never while collapsed. */}
       <div className="hidden group-data-[collapsible=icon]:hidden! 2xl:block">
-        <div className="space-y-2">
-          <JumpToButton />
-        </div>
+        <JumpToButton />
       </div>
       <div className="bg-sidebar-border h-px group-data-[collapsible=icon]:hidden" />
       <AccountButton />

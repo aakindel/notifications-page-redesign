@@ -1,3 +1,4 @@
+import React from "react";
 import { cn } from "@/utils";
 import {
   notificationButtonBase,
@@ -36,11 +37,13 @@ const FilterButton = ({
 };
 
 export const NotificationFilters = ({
+  ref,
   filter,
   onFilterChange,
   total,
   unreadCount,
 }: {
+  ref: React.Ref<HTMLDivElement>;
   filter: NotificationFilter;
   onFilterChange: (filter: NotificationFilter) => void;
   total: number;
@@ -48,6 +51,7 @@ export const NotificationFilters = ({
 }) => {
   return (
     <div
+      ref={ref}
       className="mb-4 flex flex-wrap gap-1.5"
       role="group"
       aria-label="Notification filters"
