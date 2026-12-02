@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import abstractGreen from "../../assets/abstract-green.webp";
-import monitor from "../../assets/desktop-monitor.svg";
+import abstractGreen from "../../../assets/abstract-green.webp";
+import monitor from "../../../assets/desktop-monitor.svg";
 
 // Classes and inline styles copy the live Verifran small-screen notice. The
 // back link keeps the browser's focus ring, as it does on the live page.

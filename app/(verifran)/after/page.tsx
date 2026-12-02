@@ -1,6 +1,6 @@
 import { type Metadata } from "next";
-import { Notifications } from "./components/notifications";
-import { VerifranShell } from "./components/verifran-shell";
+import { Notifications } from "./components/notifications/notifications";
+import { VerifranShell } from "./components/shell/verifran-shell";
 
 export const metadata: Metadata = {
   title: "After",
