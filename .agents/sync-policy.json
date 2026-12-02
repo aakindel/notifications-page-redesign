@@ -1,18 +1,83 @@
 {
   "version": 1,
   "description": "Agent sync policy. Source of truth for provider hooks, Cursor, Claude, and Codex permissions, and Claude settings. Codex permissions are user-owned and are not written to a Codex file. Run pnpm agents:providers. Do not edit .cursor, .claude, .codex, or CLAUDE.md outputs by hand.",
-  "hooks": [],
-  "settings": {
-    "claude": {
-      "attribution": {
-        "commit": "",
-        "pr": ""
+  "hooks": [
+    {
+      "id": "guard-frontend",
+      "script": "hooks/guard-frontend.mjs",
+      "timeout": 10,
+      "failClosed": true,
+      "events": {
+        "cursor": "beforeShellExecution",
+        "claude": "PreToolUse",
+        "codex": "PreToolUse"
+      },
+      "matcher": {
+        "claude": "Bash",
+        "codex": "^Bash$"
+      }
+    },
+    {
+      "id": "suggestion-stop",
+      "script": "hooks/suggestion-stop.mjs",
+      "timeout": 10,
+      "events": {
+        "claude": "Stop"
+      }
+    },
+    {
+      "id": "grill-double-check",
+      "script": "hooks/grill-double-check.mjs",
+      "timeout": 10,
+      "events": {
+        "claude": "Stop"
+      }
+    },
+    {
+      "id": "grill-double-check-activation",
+      "script": "hooks/grill-double-check.mjs",
+      "timeout": 10,
+      "events": {
+        "claude": "UserPromptSubmit"
+      }
+    },
+    {
+      "id": "sdlc-clock-turn-end",
+      "script": "hooks/sdlc-clock-turn.mjs",
+      "timeout": 5,
+      "events": {
+        "claude": "Stop",
+        "codex": "Stop"
+      }
+    },
+    {
+      "id": "sdlc-clock-turn-start",
+      "script": "hooks/sdlc-clock-turn.mjs",
+      "timeout": 5,
+      "events": {
+        "claude": "UserPromptSubmit",
+        "codex": "UserPromptSubmit"
       }
     }
-  },
+  ],
   "permissions": {
+    "cursor": {
+      "terminalAllowlist": [
+        "pnpm:dev:agent*",
+        "bash scripts/dev/agent-dev.sh",
+        "bash scripts/dev/agent-dev-stop.sh",
+        "pnpm:test:e2e*",
+        "pnpm exec playwright",
+        "playwright test",
+        "playwright install"
+      ]
+    },
     "claude": {
       "allow": [
+        "Bash(pnpm dev:agent:*)",
+        "Bash(pnpm test:e2e:*)",
+        "Bash(pnpm exec playwright:*)",
+        "Bash(pnpm exec tsc:*)",
         "Bash(node ~/.agents/skills/agent-skills/agent-sdlc/scripts/read-agent-sdlc.mjs)",
         "Bash(node ~/.agents/skills/agent-skills/agent-sdlc/scripts/read-agent-sdlc.mjs --report)",
         "Bash(node ~/.agents/skills/agent-skills/agent-sdlc/scripts/sdlc-block.mjs *)",
@@ -25,8 +90,56 @@
         "Bash(node ~/.agents/skills/agent-skills/agent-usage/scripts/usage.mjs gate *)",
         "Bash(node ~/.agents/skills/agent-skills/agent-usage/scripts/usage.mjs pause *)",
         "Bash(node ~/.agents/skills/agent-skills/agent-usage/scripts/usage.mjs scheduled *)",
-        "Bash(node ~/.agents/skills/agent-skills/agent-usage/scripts/usage.mjs wake *)"
+        "Bash(node ~/.agents/skills/agent-skills/agent-usage/scripts/usage.mjs wake *)",
+        "Bash(node ~/.agents/skills/agent-skills/agent-worktrees/launch-worktree-server/scripts/launch-worktree-server.mjs)",
+        "Bash(node ~/.agents/skills/agent-skills/agent-worktrees/launch-worktree-server/scripts/open-worktree-server.mjs)",
+        "Bash(node ~/.agents/skills/agent-skills/agent-worktrees/kill-worktree-server/scripts/kill-worktree-server.mjs)"
+      ],
+      "sandbox": {
+        "network": {
+          "allowMachLookup": ["com.apple.FSEvents"]
+        },
+        "excludedCommands": [
+          "node ~/.agents/skills/agent-skills/agent-worktrees/launch-worktree-server/scripts/open-worktree-server.mjs"
+        ],
+        "filesystem": {
+          "denyRead": [
+            "./zprivate",
+            "./zlocal/artifacts/custom-integration",
+            "./zlocal/artifacts/chat-recovery",
+            "./zlocal/artifacts/chat-export",
+            "./zlocal/artifacts/**/chat-export",
+            "./zlocal/artifacts/agent-commit/**/worker.jsonl",
+            "./zlocal/artifacts/agent-commit/**/worker.stderr.log",
+            "./zlocal/artifacts/agent-commit/**/controller.log",
+            "./__docs__/chat/**/??????????????-failure.md"
+          ]
+        }
+      },
+      "deny": [
+        "Read(/zprivate)",
+        "Read(/zprivate/**)",
+        "Read(/zlocal/artifacts/custom-integration)",
+        "Read(/zlocal/artifacts/custom-integration/**)",
+        "Read(/zlocal/artifacts/chat-recovery)",
+        "Read(/zlocal/artifacts/chat-recovery/**)",
+        "Read(/zlocal/artifacts/**/chat-export)",
+        "Read(/zlocal/artifacts/**/chat-export/**)",
+        "Read(/zlocal/artifacts/agent-commit/**/worker.jsonl)",
+        "Read(/zlocal/artifacts/agent-commit/**/worker.stderr.log)",
+        "Read(/zlocal/artifacts/agent-commit/**/controller.log)",
+        "Read(/__docs__/chat/**/??????????????-failure.md)",
+        "Edit(~/.agents/skills/agent-skills/agent-worktrees/launch-worktree-server/**)",
+        "Edit(~/.agents/skills/agent-skills/agent-worktrees/kill-worktree-server/**)"
       ]
+    }
+  },
+  "settings": {
+    "claude": {
+      "attribution": {
+        "commit": "",
+        "pr": ""
+      }
     }
   }
 }

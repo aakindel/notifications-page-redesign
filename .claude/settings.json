@@ -6,6 +6,10 @@
   },
   "permissions": {
     "allow": [
+      "Bash(pnpm dev:agent:*)",
+      "Bash(pnpm test:e2e:*)",
+      "Bash(pnpm exec playwright:*)",
+      "Bash(pnpm exec tsc:*)",
       "Bash(node ~/.agents/skills/agent-skills/agent-sdlc/scripts/read-agent-sdlc.mjs)",
       "Bash(node ~/.agents/skills/agent-skills/agent-sdlc/scripts/read-agent-sdlc.mjs --report)",
       "Bash(node ~/.agents/skills/agent-skills/agent-sdlc/scripts/sdlc-block.mjs *)",
@@ -18,7 +22,112 @@
       "Bash(node ~/.agents/skills/agent-skills/agent-usage/scripts/usage.mjs gate *)",
       "Bash(node ~/.agents/skills/agent-skills/agent-usage/scripts/usage.mjs pause *)",
       "Bash(node ~/.agents/skills/agent-skills/agent-usage/scripts/usage.mjs scheduled *)",
-      "Bash(node ~/.agents/skills/agent-skills/agent-usage/scripts/usage.mjs wake *)"
+      "Bash(node ~/.agents/skills/agent-skills/agent-usage/scripts/usage.mjs wake *)",
+      "Bash(node ~/.agents/skills/agent-skills/agent-worktrees/launch-worktree-server/scripts/launch-worktree-server.mjs)",
+      "Bash(node ~/.agents/skills/agent-skills/agent-worktrees/launch-worktree-server/scripts/open-worktree-server.mjs)",
+      "Bash(node ~/.agents/skills/agent-skills/agent-worktrees/kill-worktree-server/scripts/kill-worktree-server.mjs)"
+    ],
+    "deny": [
+      "Read(/zprivate)",
+      "Read(/zprivate/**)",
+      "Read(/zlocal/artifacts/custom-integration)",
+      "Read(/zlocal/artifacts/custom-integration/**)",
+      "Read(/zlocal/artifacts/chat-recovery)",
+      "Read(/zlocal/artifacts/chat-recovery/**)",
+      "Read(/zlocal/artifacts/**/chat-export)",
+      "Read(/zlocal/artifacts/**/chat-export/**)",
+      "Read(/zlocal/artifacts/agent-commit/**/worker.jsonl)",
+      "Read(/zlocal/artifacts/agent-commit/**/worker.stderr.log)",
+      "Read(/zlocal/artifacts/agent-commit/**/controller.log)",
+      "Read(/__docs__/chat/**/??????????????-failure.md)",
+      "Edit(~/.agents/skills/agent-skills/agent-worktrees/launch-worktree-server/**)",
+      "Edit(~/.agents/skills/agent-skills/agent-worktrees/kill-worktree-server/**)"
+    ]
+  },
+  "sandbox": {
+    "excludedCommands": [
+      "node ~/.agents/skills/agent-skills/agent-worktrees/launch-worktree-server/scripts/open-worktree-server.mjs"
+    ],
+    "filesystem": {
+      "denyRead": [
+        "./zprivate",
+        "./zlocal/artifacts/custom-integration",
+        "./zlocal/artifacts/chat-recovery",
+        "./zlocal/artifacts/chat-export",
+        "./zlocal/artifacts/**/chat-export",
+        "./zlocal/artifacts/agent-commit/**/worker.jsonl",
+        "./zlocal/artifacts/agent-commit/**/worker.stderr.log",
+        "./zlocal/artifacts/agent-commit/**/controller.log",
+        "./__docs__/chat/**/??????????????-failure.md"
+      ]
+    },
+    "network": {
+      "allowMachLookup": [
+        "com.apple.FSEvents"
+      ]
+    }
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR\"/.agents/hooks/guard-frontend.mjs",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR\"/.agents/hooks/suggestion-stop.mjs",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR\"/.agents/hooks/grill-double-check.mjs",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR\"/.agents/hooks/sdlc-clock-turn.mjs",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR\"/.agents/hooks/grill-double-check.mjs",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR\"/.agents/hooks/sdlc-clock-turn.mjs",
+            "timeout": 5
+          }
+        ]
+      }
     ]
   }
 }

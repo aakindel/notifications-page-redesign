@@ -34,7 +34,9 @@
     ".next-e2e/dev/types/**/*.ts",
     ".next-agent/types/**/*.ts",
     ".next-agent/dev/types/**/*.ts",
-    "**/*.mts"
+    "**/*.mts",
+    ".next-worktree/types/**/*.ts",
+    ".next-worktree/dev/types/**/*.ts"
   ],
   "exclude": ["node_modules", "__docs__", "scripts", ".agents", "zlocal"]
 }
