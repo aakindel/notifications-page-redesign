@@ -84,7 +84,7 @@ export const NavItem = ({
               aria-hidden="true"
             />
           </ConditionalRender>
-          <span className="relative z-10 flex min-w-0 flex-1 items-center gap-3 group-data-[collapsible=icon]:gap-0">
+          <span className="relative z-10 flex min-w-0 flex-1 items-center gap-3 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:gap-0">
             <Icon size={18} strokeWidth={1.75} />
             <span className="truncate group-data-[collapsible=icon]:hidden">
               {label}
