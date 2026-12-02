@@ -6,8 +6,9 @@ import { Tooltip, TooltipTrigger } from "@/components/ui/tooltip";
 import { ConditionalRender } from "@/components/conditional-render";
 import { type NavLink } from "./navigation";
 
-// Matches the reference's sidebar tooltip, including its arrow path.
-// Mounting it inside the shell root gives it Verifran's font and tokens.
+// The sidebar tooltip is a light card with no arrow, like the seal tooltips
+// on the live candidates page. Mounting it inside the shell root gives it
+// Verifran's font and tokens.
 const NavItemTooltip = ({
   portalContainer,
   children,
@@ -24,22 +25,9 @@ const NavItemTooltip = ({
       >
         <TooltipPrimitive.Popup
           data-slot="tooltip-content"
-          className="rounded-button bg-primary text-primary-foreground shadow-pop data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 relative z-50 w-fit max-w-xs origin-(--transform-origin) px-2 py-1 text-xs"
+          className="rounded-button bg-card text-card-foreground border-border shadow-pop data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 relative z-50 w-fit max-w-xs origin-(--transform-origin) border px-3 py-2 text-xs"
         >
           {children}
-          <TooltipPrimitive.Arrow className="text-primary absolute size-4 data-[side=bottom]:-top-2 data-[side=bottom]:rotate-180 data-[side=left]:-right-2 data-[side=left]:-rotate-90 data-[side=right]:-left-2 data-[side=right]:rotate-90 data-[side=top]:-bottom-2">
-            <svg
-              viewBox="0 0 16 16"
-              className="size-4"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <path
-                d="M3 0 H13 V8 L9.05 14.35 Q8 15.55 6.95 14.35 L3 8 Z"
-                fill="currentColor"
-              />
-            </svg>
-          </TooltipPrimitive.Arrow>
         </TooltipPrimitive.Popup>
       </TooltipPrimitive.Positioner>
     </TooltipPrimitive.Portal>
