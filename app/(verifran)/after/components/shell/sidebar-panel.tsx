@@ -61,12 +61,10 @@ const SidebarHeader = ({ action }: { action: React.ReactNode }) => {
 const SidebarGroupLabel = ({
   title,
   open,
-  hasQrAction,
   onToggle,
 }: {
   title: string;
   open: boolean;
-  hasQrAction: boolean;
   onToggle: () => void;
 }) => {
   return (
@@ -75,10 +73,7 @@ const SidebarGroupLabel = ({
       aria-expanded={open}
       data-slot="sidebar-group-label"
       data-sidebar="group-label"
-      className={cn(
-        "text-2xs tracking-eyebrow text-sidebar-foreground/70 ring-sidebar-ring duration-normal hover:text-sidebar-foreground/70 focus-visible:text-sidebar-foreground/70 flex h-7 w-full shrink-0 items-center justify-between rounded-sm px-3 font-semibold uppercase outline-2 outline-offset-2 outline-transparent transition-[margin,opacity] ease-linear group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
-        hasQrAction && "pr-8"
-      )}
+      className="text-2xs tracking-eyebrow text-sidebar-foreground/70 ring-sidebar-ring duration-normal hover:text-sidebar-foreground/70 focus-visible:text-sidebar-foreground/70 flex h-7 w-full shrink-0 items-center justify-between rounded-sm px-3 font-semibold uppercase outline-2 outline-offset-2 outline-transparent transition-[margin,opacity] ease-linear group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0"
       onClick={onToggle}
     >
       <span>{title}</span>
@@ -92,6 +87,7 @@ const SidebarGroupLabel = ({
   );
 };
 
+// Sits left of the Presence chevron.
 const QrAction = () => {
   return (
     <button
@@ -99,7 +95,7 @@ const QrAction = () => {
       data-sidebar="group-action"
       aria-label="Show brand profile QR"
       title="Show brand profile QR"
-      className="text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground absolute top-3.5 right-3 flex aspect-square w-5 items-center justify-center rounded-sm p-0 outline-2 outline-offset-2 outline-transparent transition-transform group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 focus-visible:ring-2 md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0"
+      className="text-sidebar-foreground ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground absolute top-2.5 right-10 flex aspect-square w-5 items-center justify-center rounded-sm p-0 outline-2 outline-offset-2 outline-transparent transition-transform group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 focus-visible:ring-2 md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0"
     >
       <QrCode />
     </button>
@@ -125,12 +121,7 @@ const SidebarGroup = ({
       data-sidebar="group"
       className="relative flex w-full min-w-0 flex-col px-2 py-1.5"
     >
-      <SidebarGroupLabel
-        title={group.title}
-        open={open}
-        hasQrAction={!!group.hasQrAction}
-        onToggle={onToggle}
-      />
+      <SidebarGroupLabel title={group.title} open={open} onToggle={onToggle} />
       <ConditionalRender condition={!!group.hasQrAction}>
         <QrAction />
       </ConditionalRender>
