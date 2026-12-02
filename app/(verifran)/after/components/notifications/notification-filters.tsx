@@ -25,7 +25,7 @@ const FilterButton = ({
       className={cn(
         notificationButtonBase,
         pressed ? notificationButtonPressed : notificationButtonOutline,
-        "h-control-sm px-3.5"
+        "h-control-sm rounded-control px-3.5"
       )}
       onClick={onClick}
     >

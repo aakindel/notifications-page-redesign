@@ -38,7 +38,7 @@ export const NotificationsHeader = ({
             className={cn(
               notificationButtonBase,
               notificationButtonOutline,
-              "h-control px-5"
+              "h-control rounded-control px-5"
             )}
             onClick={onMarkAllRead}
           >

@@ -59,6 +59,8 @@ const NotificationText = ({
   );
 };
 
+/* Ghost Open button: the reference Co-owner pill's light green background
+   replaces the underline. */
 const OpenButton = ({
   notification: { id },
   onOpen,
@@ -67,13 +69,13 @@ const OpenButton = ({
   onOpen: (id: string) => void;
 }) => {
   return (
-    <div className="flex shrink-0 flex-col items-end gap-1">
+    <div className="flex shrink-0 flex-col items-end gap-1 self-center">
       <a
         href="#"
         data-slot="button"
         className={cn(
           notificationButtonBase,
-          "text-brand-green h-auto border-transparent p-0 underline-offset-4 hover:underline"
+          "text-brand-green h-8 rounded-full border-transparent px-3 hover:bg-[rgb(from_var(--brand-green)_r_g_b/0.1)]"
         )}
         onClick={() => onOpen(id)}
       >
