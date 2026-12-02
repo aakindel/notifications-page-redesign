@@ -69,14 +69,14 @@ export const newButtonVariantClasses = {
     // text — stay subdued on hover (topbar icon buttons)
     "text-subdued hover:text-subdued!"
   ),
-  // a list option inside a floater, such as the date range presets: muted
-  // like a filter option, and like a highlighted ComboboxItem on hover and
-  // while pressed
-  "floater-ghost": cn(
+  // muted's subdued icon with a muted-track hover, for icon buttons beside
+  // segmented tabs. Only hover sets the background: a tooltip opened by Tab
+  // focus also sets data-popup-open, and focus shows just the ring.
+  "muted-track": cn(
     // bg
-    "hover:bg-secondary aria-pressed:bg-secondary",
-    // text
-    "text-muted-foreground hover:text-primary aria-pressed:text-primary"
+    "hover:bg-muted",
+    // text — stay subdued on hover
+    "text-subdued hover:text-subdued!"
   ),
   "secondary-subdued": cn(
     // bg
@@ -86,13 +86,13 @@ export const newButtonVariantClasses = {
   ),
   chip: cn(
     // bg
-    "bg-floater data-[dimmed]:bg-floater/60",
+    "bg-floater data-dimmed:bg-floater/60",
     // text
     "text-xs",
     // border
     "border-boundary border",
     // effects
-    "duration-0 data-[dimmed]:opacity-60"
+    "duration-0 data-dimmed:opacity-60"
   ),
   // notion-style filter chip: muted until its filter is active, then a bolder
   // neutral text and border
@@ -287,14 +287,11 @@ export const buttonSizeClasses = classObject({
   ...iconButtonSizeClasses,
 });
 
-export type ButtonShapeType = "square" | "circle" | "rounded-sm";
+export type ButtonShapeType = "square" | "circle";
 
 export const buttonShapeClasses: Record<ButtonShapeType, string> = classObject({
   square: "",
   circle: BUTTON_CIRCLE_RADIUS_CLASS,
-  // the --radius-sm corner (6px) at every size, e.g. the date picker's
-  // presets and footer buttons
-  "rounded-sm": "rounded-sm",
 });
 
 export const buttonDefaultVariants: {

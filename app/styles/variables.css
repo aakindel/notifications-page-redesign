@@ -94,6 +94,18 @@
   --color-chart-4: var(--chart-4);
   /* chart-5: sky-500 dark:sky-400 */
   --color-chart-5: var(--chart-5);
+  /* marker-before: red-500 dark:red-500 — annotation markers on before screenshots */
+  --color-marker-before: var(--marker-before);
+  /* marker-before-foreground: red-600 dark:red-600 — numbers on faded before markers */
+  --color-marker-before-foreground: var(--marker-before-foreground);
+  /* marker-before-muted: marker-before at 20% over white in both modes, opaque — resting before markers */
+  --color-marker-before-muted: var(--marker-before-muted);
+  /* marker-after: blue-500 dark:blue-500 — annotation markers on after screenshots */
+  --color-marker-after: var(--marker-after);
+  /* marker-after-foreground: blue-600 dark:blue-600 — numbers on faded after markers */
+  --color-marker-after-foreground: var(--marker-after-foreground);
+  /* marker-after-muted: marker-after at 20% over white in both modes, opaque — resting after markers */
+  --color-marker-after-muted: var(--marker-after-muted);
 
   --color-foreground-a2: color-mix(in oklab, var(--color-foreground) 2%, transparent);
   --color-foreground-a6: color-mix(in oklab, var(--color-foreground) 6%, transparent);
@@ -130,6 +142,20 @@
   --chart-3: var(--color-blue-700);
   --chart-4: var(--color-blue-900);
   --chart-5: var(--color-sky-500);
+  --marker-before: var(--color-red-500);
+  --marker-before-foreground: var(--color-red-600);
+  --marker-before-muted: color-mix(
+    in oklab,
+    var(--marker-before) 20%,
+    var(--color-white)
+  );
+  --marker-after: var(--color-blue-500);
+  --marker-after-foreground: var(--color-blue-600);
+  --marker-after-muted: color-mix(
+    in oklab,
+    var(--marker-after) 20%,
+    var(--color-white)
+  );
 }
 
 .dark {
@@ -162,6 +188,20 @@
   --chart-3: var(--color-blue-600);
   --chart-4: var(--color-blue-800);
   --chart-5: var(--color-sky-400);
+  --marker-before: var(--color-red-500);
+  --marker-before-foreground: var(--color-red-600);
+  --marker-before-muted: color-mix(
+    in oklab,
+    var(--marker-before) 20%,
+    var(--color-white)
+  );
+  --marker-after: var(--color-blue-500);
+  --marker-after-foreground: var(--color-blue-600);
+  --marker-after-muted: color-mix(
+    in oklab,
+    var(--marker-after) 20%,
+    var(--color-white)
+  );
 }
 
 /* ============================================================================
@@ -214,16 +254,12 @@
 @theme inline {
   /* success: green-600 dark:green-400 */
   --color-success: var(--success);
-  /* negative: red-500 dark:red-600 */
-  --color-negative: var(--negative);
 }
 
 :root {
   --success: var(--color-green-600);
-  --negative: var(--color-red-500);
 }
 
 .dark {
   --success: var(--color-green-400);
-  --negative: var(--color-red-600);
 }

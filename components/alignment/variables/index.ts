@@ -16,6 +16,7 @@ import {
   SIDEBAR_VARIABLE_CLASSES,
   SIDEBAR_VARIABLE_GROUP_CLASSES,
 } from "./_sidebar";
+import { TABS_VARIABLE_CLASSES, TABS_VARIABLE_GROUP_CLASSES } from "./_tabs";
 import {
   type AssertTrue,
   type GroupmatesOf,
@@ -32,6 +33,7 @@ export const VARIABLE_CLASSES = {
   ...BUTTON_VARIABLE_CLASSES,
   ...BADGE_VARIABLE_CLASSES,
   ...SIDEBAR_VARIABLE_CLASSES,
+  ...TABS_VARIABLE_CLASSES,
 } as const;
 
 /* group -> variable -> class */
@@ -42,6 +44,7 @@ export const VARIABLE_GROUP_CLASSES = {
   ...BUTTON_VARIABLE_GROUP_CLASSES,
   ...BADGE_VARIABLE_GROUP_CLASSES,
   ...SIDEBAR_VARIABLE_GROUP_CLASSES,
+  ...TABS_VARIABLE_GROUP_CLASSES,
 } as const;
 
 type VariableClasses = typeof VARIABLE_CLASSES;
@@ -72,6 +75,10 @@ type VariableTablesByFamily = {
   sidebar: {
     classes: typeof SIDEBAR_VARIABLE_CLASSES;
     groups: typeof SIDEBAR_VARIABLE_GROUP_CLASSES;
+  };
+  tabs: {
+    classes: typeof TABS_VARIABLE_CLASSES;
+    groups: typeof TABS_VARIABLE_GROUP_CLASSES;
   };
 };
 
@@ -159,7 +166,7 @@ function getVariableClassGroup<
 /**
  * Look up the class that assigns a standalone CSS variable to one of its tokens.
  * Scope via `.input` / `.select` / `.dropdown` / `.button` / `.badge` /
- * `.sidebar` so completions stay in that family.
+ * `.sidebar` / `.tabs` so completions stay in that family.
  *
  * @example
  * APP_VARIABLE_CLASS.input("ui-input-radius", "$core-radius")
@@ -173,14 +180,15 @@ export const APP_VARIABLE_CLASS: {
   button: getVariableClassToken as ScopedGetVariableClass<"button">,
   badge: getVariableClassToken as ScopedGetVariableClass<"badge">,
   sidebar: getVariableClassToken as ScopedGetVariableClass<"sidebar">,
+  tabs: getVariableClassToken as ScopedGetVariableClass<"tabs">,
 });
 
 /**
  * Look up the classes that assign every listed CSS variable from one group.
  * The list may be a subset of the group. The first name pins the groupmates;
  * later names must share a group with it. Scope via `.input` / `.select` /
- * `.dropdown` / `.button` / `.badge` / `.sidebar` so first-name completions
- * stay in that family.
+ * `.dropdown` / `.button` / `.badge` / `.sidebar` / `.tabs` so first-name
+ * completions stay in that family.
  *
  * @example
  * APP_VARIABLE_CLASSES.input(["ui-input-py", "ui-input-leading"], "$input-default")
@@ -194,6 +202,7 @@ export const APP_VARIABLE_CLASSES: {
   button: getVariableClassGroup as ScopedGetVariableClasses<"button">,
   badge: getVariableClassGroup as ScopedGetVariableClasses<"badge">,
   sidebar: getVariableClassGroup as ScopedGetVariableClasses<"sidebar">,
+  tabs: getVariableClassGroup as ScopedGetVariableClasses<"tabs">,
 });
 
 /* Three places an alignment assignment can live — keep them apart.
