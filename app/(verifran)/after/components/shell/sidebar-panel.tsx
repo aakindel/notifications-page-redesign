@@ -17,15 +17,19 @@ import { shellButtonBase } from "./shell-button";
 const browserFocus =
   "focus-visible:outline-offset-1 focus-visible:[box-shadow:none] focus-visible:[outline:auto_1px_-webkit-focus-ring-color]";
 
-// Alignment in this after copy: the sidebar header is 64px tall so its row
-// centers at 32px, the same as the top header's controls.
+// Alignment in this after copy: trailing icons (toggle, group chevrons,
+// account chevrons) center at 251px, 12px plus half a 16px icon in from the
+// sidebar's 279px inner edge. Logo, group labels, nav icons and the avatar
+// start at 20px. The sidebar header is 64px tall so its row centers at 32px,
+// the same as the top header's controls. The 36px toggle keeps its icon on
+// that 251px center with 10px of header padding instead of 12px.
 
 const SidebarHeader = ({ action }: { action: React.ReactNode }) => {
   return (
     <div
       data-slot="sidebar-header"
       data-sidebar="header"
-      className="flex h-16 shrink-0 flex-row items-center justify-between gap-1 px-5 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0"
+      className="flex h-16 shrink-0 flex-row items-center justify-between gap-1 pr-2.5 pl-5 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0"
     >
       {/* flex drops the line box that left space under the logo and pushed
           it 3px above the toggle's center. */}
@@ -182,7 +186,7 @@ const AccountButton = () => {
     <button
       type="button"
       aria-label="Account menu"
-      className="hover:bg-sidebar-accent/40 focus-visible:ring-sidebar-ring flex w-full items-center gap-2.5 rounded-md px-1 py-1.5 text-left outline-2 outline-offset-2 outline-transparent transition-colors group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0 focus-visible:ring-2"
+      className="hover:bg-sidebar-accent/40 focus-visible:ring-sidebar-ring flex w-full items-center gap-2.5 rounded-md py-1.5 pr-2 pl-1 text-left outline-2 outline-offset-2 outline-transparent transition-colors group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0 focus-visible:ring-2"
     >
       <span className="flex shrink-0">
         <div className="bg-secondary text-2xs text-secondary-foreground flex size-8 shrink-0 items-center justify-center rounded-full font-semibold">
