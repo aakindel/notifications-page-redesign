@@ -5,7 +5,7 @@
 // v4 spells outline-2 outline-offset-2 outline-transparent. Each button sets
 // its own radius, so Open's rounded-full doesn't compete with rounded-control.
 export const notificationButtonBase =
-  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap border text-sm font-semibold outline-2 outline-offset-2 outline-transparent transition-[color,background-color,border-color,transform] duration-fast ease-standard active:scale-[0.96] motion-reduce:active:scale-100 select-none focus-visible:ring-2 focus-visible:ring-[rgb(from_var(--ring)_r_g_b/0.5)] focus-visible:ring-offset-1 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon-sm";
+  "inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap border text-sm font-semibold outline-2 outline-offset-2 outline-transparent transition-[color,background-color,border-color,transform] duration-fast ease-standard active:scale-[0.96] motion-reduce:active:scale-100 select-none focus-visible:ring-2 focus-visible:ring-sidebar-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-50 aria-invalid:border-destructive [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-icon-sm";
 
 export const notificationButtonOutline =
   "border-border bg-card text-foreground hover:bg-muted hover:text-foreground";

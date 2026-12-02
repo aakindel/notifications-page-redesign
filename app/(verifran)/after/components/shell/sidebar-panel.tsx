@@ -13,10 +13,6 @@ import { NavItem } from "./nav-item";
 import { ACTIVE_LINK_LABEL, navigation, type NavGroup } from "./navigation";
 import { shellButtonBase } from "./shell-button";
 
-// The live logo and back links keep the browser's focus ring.
-const browserFocus =
-  "focus-visible:outline-offset-1 focus-visible:[box-shadow:none] focus-visible:[outline:auto_1px_-webkit-focus-ring-color]";
-
 // Alignment in this after copy: trailing icons (toggle, group chevrons,
 // account chevrons) center at 251px, 12px plus half a 16px icon in from the
 // sidebar's 279px inner edge. Logo, group labels, nav icons and the avatar
@@ -36,10 +32,7 @@ const SidebarHeader = ({ action }: { action: React.ReactNode }) => {
       <div className="flex group-data-[collapsible=icon]:hidden">
         <a
           href="#"
-          className={cn(
-            "inline-flex shrink-0 items-center rounded-none outline-none",
-            browserFocus
-          )}
+          className="focus-visible:ring-sidebar-ring focus-visible:ring-offset-sidebar inline-flex shrink-0 items-center rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-offset-3"
           aria-label="Verifran home"
         >
           <Image

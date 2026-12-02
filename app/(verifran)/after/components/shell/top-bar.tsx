@@ -12,7 +12,7 @@ const SupportButton = () => {
       aria-label="Open live support chat"
       className={cn(
         shellButtonBase,
-        "h-control-sm rounded-control border-tone-blue/20 bg-tone-blue-soft text-tone-blue hover:text-tone-blue justify-center gap-1.5 px-3.5 text-sm font-semibold hover:bg-[rgb(from_var(--tone-blue-soft)_r_g_b/0.7)]"
+        "h-control-sm rounded-control border-tone-blue/20 bg-tone-blue-soft text-tone-blue hover:text-tone-blue focus-visible:ring-offset-background justify-center gap-1.5 px-3.5 text-sm font-semibold hover:bg-[rgb(from_var(--tone-blue-soft)_r_g_b/0.7)] focus-visible:ring-offset-1"
       )}
     >
       <span aria-hidden="true">💬</span>
