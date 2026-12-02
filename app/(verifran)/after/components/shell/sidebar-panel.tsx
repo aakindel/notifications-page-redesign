@@ -243,24 +243,26 @@ export const SidebarPanel = ({
         data-sidebar="content"
         className="no-scrollbar sidebar-scroll-fade flex min-h-0 flex-1 flex-col gap-0 overflow-auto pt-1 group-data-[collapsible=icon]:overflow-hidden"
       >
-        {navigation.map((group) => (
-          // The reference opens tooltips after 700ms, or at once when
-          // collapsed, and skips the delay only within one group.
-          <TooltipProvider
-            key={group.title}
-            delay={collapsed ? 0 : 700}
-            closeDelay={0}
-            timeout={400}
-          >
+        {/* Tooltips open after 700ms, or at once when collapsed. One provider
+            spans every group, so once a tooltip is open, moving to a link in
+            another group shows its tooltip instantly too; the reference
+            resets the delay per group. */}
+        <TooltipProvider
+          delay={collapsed ? 0 : 700}
+          closeDelay={0}
+          timeout={400}
+        >
+          {navigation.map((group) => (
             <SidebarGroup
+              key={group.title}
               group={group}
               open={!closedGroups.includes(group.title)}
               collapsed={collapsed}
               onToggle={() => toggleGroup(group.title)}
               portalContainer={portalContainer}
             />
-          </TooltipProvider>
-        ))}
+          ))}
+        </TooltipProvider>
       </nav>
       <SidebarFooter />
     </div>
