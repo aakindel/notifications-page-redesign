@@ -6,7 +6,9 @@ import { ChevronDown, ChevronsUpDown, QrCode, Search } from "lucide-react";
 import { cn } from "@/utils";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ConditionalRender } from "@/components/conditional-render";
-import logo from "../../../assets/verifran-logo-darkbg.webp";
+// The live logo without its ring, cropped to the artwork, so the V's left edge
+// starts the sidebar's 20px column. Shown at the live logo's scale (43/247).
+import logo from "../../../assets/verifran-wordmark-darkbg.webp";
 import { NavItem } from "./nav-item";
 import { ACTIVE_LINK_LABEL, navigation, type NavGroup } from "./navigation";
 import { shellButtonBase } from "./shell-button";
@@ -20,7 +22,7 @@ const SidebarHeader = ({ action }: { action: React.ReactNode }) => {
     <div
       data-slot="sidebar-header"
       data-sidebar="header"
-      className="flex flex-row items-center justify-between gap-1 p-2 px-5 pt-9 pb-2 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:pt-6"
+      className="flex min-h-23.25 flex-row items-center justify-between gap-1 p-2 px-5 pt-9 pb-2 group-data-[collapsible=icon]:min-h-0 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:pt-6"
     >
       <div className="group-data-[collapsible=icon]:hidden">
         <a
@@ -34,10 +36,10 @@ const SidebarHeader = ({ action }: { action: React.ReactNode }) => {
           <Image
             src={logo}
             alt="Verifran"
-            width={112}
-            height={43}
+            width={86}
+            height={20}
             className="shrink-0"
-            style={{ height: 43, width: "auto" }}
+            style={{ height: 19.5, width: "auto" }}
             unoptimized
           />
         </a>
