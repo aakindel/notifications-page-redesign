@@ -1,0 +1,423 @@
+{
+  "version": 1,
+  "scripts": {
+    "agent-data.mjs": {
+      "path": "scripts/agents/shared/agent-data.mjs",
+      "legacyHashes": [
+        "954ffbee3161f35791f8165f3d0849cf2bd679ce903e6a5b255ae3e24a50ca50",
+        "f3d757fc1cd19a6c54cc725b61ec06dcf17f11fc53c105614523ad3eff3a499d"
+      ]
+    },
+    "agent-data.test.mjs": {
+      "path": "scripts/agents/shared/agent-data.test.mjs",
+      "legacyHashes": [
+        "f36057d0cef0806ffa941084c915f103cc6fac9da6cfe08a060d8fa8fb8c173e"
+      ]
+    },
+    "agent-dev-stop.sh": {
+      "path": "scripts/dev/agent-dev-stop.sh",
+      "legacyHashes": [
+        "c0267e9faf741e9ba2f65a1147dc7683776eaf12959888d74e4a20cc5f61a4f6"
+      ]
+    },
+    "agent-dev.sh": {
+      "path": "scripts/dev/agent-dev.sh",
+      "legacyHashes": [
+        "a12fc8b37942177954d4b7582264b803f71e94f328f9b02f972b2a3cafd8e914",
+        "0ab125b376ff82162e0d4b337be5b0c3a3c0d5b320b0d2c129a6fd6b1f536dc2",
+        "27dfb64baccd5ae4c0939f7b537988f91a0146dd87490cdbfcb61e609be41631"
+      ],
+      "dependencies": [
+        "verification-lifecycle.sh",
+        "runtime-servers.cjs",
+        "runtime-servers.d.cts"
+      ]
+    },
+    "agent-projections.mjs": {
+      "path": "scripts/agents/sync/agent-projections.mjs",
+      "legacyHashes": [
+        "8f4408fbb62227b43ad03baa5e050b057af900a8ec7bab23becd5b36d9b81366"
+      ]
+    },
+    "agent-projections.test.mjs": {
+      "path": "scripts/agents/sync/agent-projections.test.mjs",
+      "legacyHashes": [
+        "137a8cf08c9ae73ed205de42245ce950485401edc8a81b923bb16bad531ef997"
+      ]
+    },
+    "agent-runtime.mjs": {
+      "path": "scripts/agents/runtime/agent-runtime.mjs",
+      "legacyHashes": [
+        "5655ae30f402dcc60448fb980160b863ad5731fc7b5c588463e1498113f98005",
+        "6b9c54b1a21bfb842f3098731c19f0a64e882ee723fefdb4550516d25f84afdc"
+      ]
+    },
+    "agent-runtime.test.mjs": {
+      "path": "scripts/agents/runtime/agent-runtime.test.mjs",
+      "legacyHashes": [
+        "64a0a3e24cdf0d391faef36e8583661d910b86291d94ede720e4546c4304d41c"
+      ]
+    },
+    "agent-server.test.mjs": {
+      "path": "scripts/dev/agent-server.test.mjs",
+      "legacyHashes": [
+        "6dc3c81272a186d93c6fa2cfded0634a142ae5c60600eb0b69da7e1bcb33d3fb"
+      ]
+    },
+    "browser-preflight.d.mts": {
+      "path": "scripts/verification/browser-preflight.d.mts",
+      "legacyHashes": [
+        "fea3335305aa0f9785750ed7427623a60dbe2b91e0088d942b7be7de045fb5cf"
+      ]
+    },
+    "browser-preflight.mjs": {
+      "path": "scripts/verification/browser-preflight.mjs",
+      "legacyHashes": [
+        "3bc835f1b080b3d5129208e6b3a3cef08bbf87f0f7b12ee54e652d62c5469cbc",
+        "0ab27c1770971667b68e7d7b521dd428eeddb0bc1801fa23bc2bb173502af068"
+      ],
+      "dependencies": [
+        "browser-session.mjs",
+        "browser-session.d.mts",
+        "verification-process.mjs",
+        "agent-runtime.mjs",
+        "verification-lifecycle.sh",
+        "runtime-servers.cjs",
+        "runtime-servers.d.cts"
+      ]
+    },
+    "browser-preflight.test.mjs": {
+      "path": "scripts/verification/browser-preflight.test.mjs",
+      "legacyHashes": [
+        "1bcf6140b8350570143d533b4f2fd399e77aa20a42933fd0e020466c186b5446",
+        "3b9d15411b7a17d02ccf628af28d52cd3b573434804ae6c4c0b7ea8e84701a72"
+      ]
+    },
+    "clean-dev-cache.sh": {
+      "path": "scripts/dev/clean-dev-cache.sh",
+      "legacyHashes": [
+        "6d6446e1f3ac87b31626d9e6620a96aa38ff6c6712dc774cb2a016506a8e9d46"
+      ]
+    },
+    "dev.sh": {
+      "path": "scripts/dev/dev.sh",
+      "legacyHashes": [
+        "6d357548dc41598a989e2bf2bb7d0750dc2094b393f5591ff943ee8dc998ca45",
+        "cd0edc2428ca01f2eb82eb741d202858bb68bd907a5cd0bd4f0481e83f14757e",
+        "192ce6f01d3691fe8297dbe295c508fd3cc7ac35ec45c63ada4c726e5105bf6c"
+      ]
+    },
+    "docs-markdown-install.json": {
+      "path": "scripts/docs/docs-markdown-install.json",
+      "legacyHashes": [
+        "9602ac5416d3d4dd266e7773a8743e430c798b2c49800c9c4c1b7d4bf253197e"
+      ]
+    },
+    "docs-markdown-plugin.mjs": {
+      "path": "scripts/docs/docs-markdown-plugin.mjs",
+      "legacyHashes": [
+        "737e42bea6eb0714aca67d390afa9afbe7ff2383ae7680d09e0c665dbdfc8d12"
+      ]
+    },
+    "docs-markdown.mjs": {
+      "path": "scripts/docs/docs-markdown.mjs",
+      "legacyHashes": [
+        "df34f907c2450d3d3a50475f8136594d00f4f16c03159680f3e2c12242474724"
+      ]
+    },
+    "e2e-launcher.test.mjs": {
+      "path": "scripts/verification/e2e-launcher.test.mjs",
+      "legacyHashes": [
+        "f72c11b038d361c24be3b811b5f73d4f98dafb57d5bad16d00bd94035147cec0"
+      ]
+    },
+    "e2e-run.sh": {
+      "path": "scripts/verification/e2e-run.sh",
+      "legacyHashes": [
+        "6585322b3855ce554c8584122000f2ccf06c7d4dab212bc6c3b4c6b4e7ca610b",
+        "e8fef8b740e0f7e37467e0166d9b3ab8bfea8c0955fe67cd5ce786de0346c448"
+      ],
+      "dependencies": [
+        "verification-lifecycle.sh",
+        "runtime-servers.cjs",
+        "runtime-servers.d.cts",
+        "e2e-affected.mjs",
+        "heavy-lock.mjs",
+        "sdlc-timing.mjs"
+      ]
+    },
+    "e2e-affected.mjs": {
+      "path": "scripts/verification/e2e-affected.mjs",
+      "legacyHashes": []
+    },
+    "heavy-lock.mjs": {
+      "path": "scripts/verification/heavy-lock.mjs",
+      "legacyHashes": []
+    },
+    "sdlc-timing.mjs": {
+      "path": "scripts/verification/sdlc-timing.mjs",
+      "legacyHashes": []
+    },
+    "e2e-stub-network-interfaces.cjs": {
+      "path": "scripts/verification/e2e-stub-network-interfaces.cjs",
+      "legacyHashes": [
+        "a4b5add1c845197c203cbb26a64d6b4c7a64decab936fd20adffe032af1b6d3f"
+      ]
+    },
+    "e2e-web-server.sh": {
+      "path": "scripts/verification/e2e-web-server.sh",
+      "legacyHashes": [
+        "d77e2abb439dc716cacfcf6924c92d60d2218b08d098f712b8675d0be9e8fd6f",
+        "be2583af8bb1f955c1966922cf3f1b57a53362df4e14d079cafced635b7a85f6",
+        "af45986dc0c38ea75ec7d5aea7755b313159501452a4ee1bfd97bab78466d96d"
+      ],
+      "dependencies": [
+        "verification-lifecycle.sh",
+        "runtime-servers.cjs",
+        "runtime-servers.d.cts"
+      ]
+    },
+    "lint-coverage.test.mjs": {
+      "path": "scripts/checks/lint-coverage.test.mjs",
+      "legacyHashes": [
+        "78c09cb9191cb857c47ae5b4837bed815f1ed6e987e6a8d018ed103806708fa5"
+      ]
+    },
+    "rsync-editor-settings.mjs": {
+      "path": "scripts/editors/rsync-editor-settings.mjs",
+      "legacyHashes": [
+        "df9085a755856a42cd951bd3a3dedc944b6586f49fc26b15922a7500d11430d1"
+      ]
+    },
+    "runtime-servers.d.mts": {
+      "path": "scripts/dev/runtime-servers.d.mts",
+      "legacyHashes": [
+        "1cad069f47c10357de7ccabcf09ce5de79be83f7cd50c2cef72f481c197c0780"
+      ]
+    },
+    "runtime-servers.mjs": {
+      "path": "scripts/dev/runtime-servers.mjs",
+      "legacyHashes": [
+        "56ee8d79311c8556a7e9c80cd9ce5cffc98bdc15d08f7b0133c40172caad4b92",
+        "e00e72a95511029e7ed1d5d707151b6069eb98f7bd7d4221d9094e5d34cba27f",
+        "b05667fd68c7d0065ab819e6ff82bc57141cfe2664a39e434884cc3c4650397d"
+      ],
+      "dependencies": ["runtime-servers.cjs"]
+    },
+    "runtime-servers.test.mjs": {
+      "path": "scripts/dev/runtime-servers.test.mjs",
+      "legacyHashes": [
+        "094c7fd5c9715bb5ae82abae2adc2238202032e7f74498ede05615f086a81e9b"
+      ]
+    },
+    "screenshot.ts": {
+      "path": "scripts/verification/screenshot.ts",
+      "legacyHashes": [
+        "e2e0516d0fc3e83bee4b82720ea4bc77c268a2534df37a2c7a3256da9154c538"
+      ]
+    },
+    "sync-agents-providers.test.mjs": {
+      "path": "scripts/agents/sync/sync-agents-providers.test.mjs",
+      "legacyHashes": [
+        "40e3da2ac977b20d66596cb65805a0070f5a4b9636e31fdee22a4c338d955c0c"
+      ]
+    },
+    "sync-agents-providers.ts": {
+      "path": "scripts/agents/sync/sync-agents-providers.ts",
+      "legacyHashes": [
+        "fb1a576becd1e312f9af81efdd33868bb1eb9b852199498a9cd8a53f9eb52c12"
+      ]
+    },
+    "sync-agents-rules.ts": {
+      "path": "scripts/agents/sync/sync-agents-rules.ts",
+      "legacyHashes": [
+        "30a8193bee27122129fd05f11e86238c2a1f9cf854c6b77b33eea009b449f212"
+      ]
+    },
+    "vscursor-claudex-check.mjs": {
+      "path": "scripts/editors/vscursor-claudex/vscursor-claudex-check.mjs",
+      "legacyHashes": [
+        "8a90b21fb5a93d4a8f9d10b3da139e500afdc56092ef5d21dd4545547c5dc535"
+      ],
+      "dependencies": [
+        "verification-process.mjs",
+        "browser-session.mjs",
+        "vscursor-claudex-browser-check.mjs"
+      ]
+    },
+    "vscursor-claudex-codex-runtime-check.mjs": {
+      "path": "scripts/editors/vscursor-claudex/vscursor-claudex-codex-runtime-check.mjs",
+      "legacyHashes": [
+        "c233fa76aaf3a639884db31ee1eb006809f61df24805dadff299f9b36168b6cc"
+      ]
+    },
+    "vscursor-claudex-codex-runtime-check.test.mjs": {
+      "path": "scripts/editors/vscursor-claudex/vscursor-claudex-codex-runtime-check.test.mjs",
+      "legacyHashes": [
+        "2ac8d980a0ef508bc43f7753b852cf6ae281cac785ffe5cbab3b302d5cb0093b"
+      ]
+    },
+    "vscursor-claudex-composer-capture.mjs": {
+      "path": "scripts/editors/vscursor-claudex/vscursor-claudex-composer-capture.mjs",
+      "legacyHashes": [
+        "48b4d204b4c3d035f745fbd0f3ab6c9f15749dd8ab2242dda1c94b348e0db9ba"
+      ]
+    },
+    "vscursor-claudex-composer-capture.test.mjs": {
+      "path": "scripts/editors/vscursor-claudex/vscursor-claudex-composer-capture.test.mjs",
+      "legacyHashes": [
+        "16ebe5d1eae92272a57549d92af178c92f28a676fbd7be75921fbcbd9adc9ab8"
+      ]
+    },
+    "vscursor-claudex-composer-e2e-evidence.mjs": {
+      "path": "scripts/editors/vscursor-claudex/vscursor-claudex-composer-e2e-evidence.mjs",
+      "legacyHashes": [
+        "f4f12cee3063cc1304ee08864e7f0cefe7af5b5d19289837f1230ec6fb04e76f"
+      ]
+    },
+    "vscursor-claudex-composer-e2e.mjs": {
+      "path": "scripts/editors/vscursor-claudex/vscursor-claudex-composer-e2e.mjs",
+      "legacyHashes": [
+        "b7c22dfa3dfc518853fb18166109b76d1f7d9d61be75c68e7318e3a863d6f81f"
+      ]
+    },
+    "vscursor-claudex-parser-sync.mjs": {
+      "path": "scripts/editors/vscursor-claudex/vscursor-claudex-parser-sync.mjs",
+      "legacyHashes": [
+        "34935f434a3c0a03ed7f76e3d0c5a1dde05754ed06f45fd1f904bfe9f380044f"
+      ]
+    },
+    "vscursor-claudex-scope-check.mjs": {
+      "path": "scripts/editors/vscursor-claudex/vscursor-claudex-scope-check.mjs",
+      "legacyHashes": [
+        "c30cd9a9f6fb1c235a46ca71c4e46a25f61375cc14944fb4ca8c7a42a4609b97"
+      ]
+    },
+    "vscursor-claudex-scope-inputs.mjs": {
+      "path": "scripts/editors/vscursor-claudex/vscursor-claudex-scope-inputs.mjs",
+      "legacyHashes": [
+        "5dff65b1dcb9d577df8ee9cd667d25e62a99d2de9ea3ee7d9b468a14b4e7d10e"
+      ]
+    },
+    "vscursor-claudex-scope-inputs.test.mjs": {
+      "path": "scripts/editors/vscursor-claudex/vscursor-claudex-scope-inputs.test.mjs",
+      "legacyHashes": [
+        "96f69ad0882c8161b46c64a389397ba24def57ffe8c86c3113bbaab4a4a7e904"
+      ]
+    },
+    "convex-snapshot.sh": {
+      "path": "scripts/dev/convex-snapshot.sh",
+      "legacyHashes": [
+        "9867b4be110591cc80d8d57aba0b04cd1ff3ce29bd25821a9e5de7c0b35c45ad"
+      ]
+    },
+    "resolve-convex-agent.ts": {
+      "path": "scripts/dev/resolve-convex-agent.ts",
+      "legacyHashes": [
+        "6633e12e7586b7ae82df8641b556c1f1293face39cc0b7b5da365f46d449c2ba"
+      ]
+    },
+    "resolve-convex-dev.ts": {
+      "path": "scripts/dev/resolve-convex-dev.ts",
+      "legacyHashes": []
+    },
+    "ephemeral-convex-sweep.sh": {
+      "path": "scripts/dev/ephemeral-convex-sweep.sh",
+      "legacyHashes": [
+        "c76e57157167313529f99d1a42ba9c867dcbce607de565536a42c0087e683016"
+      ]
+    },
+    "e2e-convex-backend.sh": {
+      "path": "scripts/verification/e2e-convex-backend.sh",
+      "legacyHashes": []
+    },
+    "script-layout.mjs": {
+      "path": "scripts/agents/shared/script-layout.mjs",
+      "legacyHashes": []
+    },
+    "script-layout.json": {
+      "path": "scripts/agents/shared/script-layout.json",
+      "legacyHashes": []
+    },
+    "migrate-script-layout.mjs": {
+      "path": "scripts/agents/shared/migrate-script-layout.mjs",
+      "legacyHashes": []
+    },
+    "browser-session.mjs": {
+      "path": "scripts/verification/browser-session.mjs",
+      "legacyHashes": [
+        "3d1306df2af1260b8be37456359cbaba0271cfa139d4b7c2fe0f782bdc6d173d"
+      ],
+      "dependencies": [
+        "verification-lifecycle.sh",
+        "runtime-servers.cjs",
+        "runtime-servers.d.cts"
+      ]
+    },
+    "browser-session.d.mts": {
+      "path": "scripts/verification/browser-session.d.mts",
+      "legacyHashes": [
+        "9cefd6d74d5838d3d4951b02b4109931f323c5c034d7ac48dd3d9a522c5974a7"
+      ]
+    },
+    "verification-process.mjs": {
+      "path": "scripts/verification/verification-process.mjs",
+      "legacyHashes": [
+        "2430ccdfe5e90adc104eaa6520cfe5dc1a5a7a365872d80025ebedfebe0014ba"
+      ]
+    },
+    "vscursor-claudex-browser-check.mjs": {
+      "path": "scripts/editors/vscursor-claudex/vscursor-claudex-browser-check.mjs",
+      "legacyHashes": []
+    },
+    "agent-skills-sync.mjs": {
+      "path": "scripts/agents/sync/agent-skills-sync.mjs",
+      "legacyHashes": [],
+      "dependencies": ["agent-data.mjs"]
+    },
+    "sync-agent-skills.mjs": {
+      "path": "scripts/agents/sync/sync-agent-skills.mjs",
+      "legacyHashes": [],
+      "dependencies": ["agent-skills-sync.mjs", "agent-data.mjs"]
+    },
+    "strip-ai-trailers.mjs": {
+      "path": "scripts/agents/sync/strip-ai-trailers.mjs",
+      "legacyHashes": []
+    },
+    "strip-ai-trailers.test.mjs": {
+      "path": "scripts/agents/sync/strip-ai-trailers.test.mjs",
+      "legacyHashes": []
+    },
+    "playwright-mcp.mjs": {
+      "path": "scripts/agents/mcp/playwright-mcp.mjs",
+      "legacyHashes": []
+    },
+    "verification-lifecycle.sh": {
+      "path": "scripts/verification/verification-lifecycle.sh",
+      "legacyHashes": [],
+      "dependencies": [
+        "verification-lifecycle.sh",
+        "runtime-servers.cjs",
+        "runtime-servers.d.cts"
+      ]
+    },
+    "runtime-servers.cjs": {
+      "path": "scripts/dev/runtime-servers.cjs",
+      "legacyHashes": [],
+      "dependencies": [
+        "verification-lifecycle.sh",
+        "runtime-servers.cjs",
+        "runtime-servers.d.cts"
+      ]
+    },
+    "runtime-servers.d.cts": {
+      "path": "scripts/dev/runtime-servers.d.cts",
+      "legacyHashes": [],
+      "dependencies": [
+        "verification-lifecycle.sh",
+        "runtime-servers.cjs",
+        "runtime-servers.d.cts"
+      ]
+    }
+  }
+}
