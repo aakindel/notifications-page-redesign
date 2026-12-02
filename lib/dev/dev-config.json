@@ -1,0 +1,6 @@
+{
+  "AGENT_SDLC": true,
+  "AGENT_SDLC_MIX_MODELS": true,
+  "AGENT_SDLC_FAST": "standard",
+  "CHAT_SUBAGENT": "cursor"
+}

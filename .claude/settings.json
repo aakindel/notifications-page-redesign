@@ -3,5 +3,22 @@
   "attribution": {
     "commit": "",
     "pr": ""
+  },
+  "permissions": {
+    "allow": [
+      "Bash(node ~/.agents/skills/agent-skills/agent-sdlc/scripts/read-agent-sdlc.mjs)",
+      "Bash(node ~/.agents/skills/agent-skills/agent-sdlc/scripts/read-agent-sdlc.mjs --report)",
+      "Bash(node ~/.agents/skills/agent-skills/agent-sdlc/scripts/sdlc-block.mjs *)",
+      "Bash(node ~/.agents/skills/agent-skills/agent-sdlc/scripts/sdlc-clock.mjs start)",
+      "Bash(node ~/.agents/skills/agent-skills/agent-sdlc/scripts/sdlc-clock.mjs stop)",
+      "Bash(node ~/.agents/skills/agent-skills/agent-sdlc/scripts/sdlc-clock.mjs stop *)",
+      "Bash(node ~/.agents/skills/agent-skills/agent-usage/scripts/usage.mjs install)",
+      "Bash(node ~/.agents/skills/agent-skills/agent-usage/scripts/usage.mjs check)",
+      "Bash(node ~/.agents/skills/agent-skills/agent-usage/scripts/usage.mjs check *)",
+      "Bash(node ~/.agents/skills/agent-skills/agent-usage/scripts/usage.mjs gate *)",
+      "Bash(node ~/.agents/skills/agent-skills/agent-usage/scripts/usage.mjs pause *)",
+      "Bash(node ~/.agents/skills/agent-skills/agent-usage/scripts/usage.mjs scheduled *)",
+      "Bash(node ~/.agents/skills/agent-skills/agent-usage/scripts/usage.mjs wake *)"
+    ]
   }
 }
