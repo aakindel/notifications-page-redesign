@@ -223,7 +223,9 @@ const SidebarFooter = () => {
   );
 };
 
-/* The sidebar's header, nav and footer. */
+/* The sidebar's header, nav and footer. The desktop sidebar and the mobile
+   sheet both render it; collapsing only applies on desktop, where the
+   group-data-[collapsible=icon] classes find the sidebar's group. */
 export const SidebarPanel = ({
   collapsed,
   closedGroups,

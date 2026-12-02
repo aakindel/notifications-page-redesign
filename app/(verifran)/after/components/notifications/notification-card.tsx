@@ -26,7 +26,7 @@ const NotificationIcon = ({ unread }: { unread: boolean }) => {
     <span
       aria-hidden="true"
       className={cn(
-        "mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full",
+        "order-2 flex size-7 shrink-0 items-center justify-center rounded-full min-[351px]:order-0 min-[351px]:mt-0.5",
         unread
           ? "bg-secondary text-brand-green"
           : "bg-muted text-muted-foreground"
@@ -43,10 +43,10 @@ const NotificationText = ({
   notification: Notification;
 }) => {
   return (
-    <div className="min-w-0 flex-1">
+    <div className="order-1 min-w-0 basis-full min-[351px]:order-0 min-[351px]:flex-1 min-[351px]:basis-auto">
       <p
         className={cn(
-          "text-foreground text-sm",
+          "text-foreground mb-1 text-sm min-[351px]:mb-0",
           unread ? "font-semibold" : "font-medium"
         )}
       >
@@ -69,7 +69,7 @@ const OpenButton = ({
   onOpen: (id: string) => void;
 }) => {
   return (
-    <div className="flex shrink-0 flex-col items-end gap-1 self-center">
+    <div className="order-3 flex shrink-0 flex-col items-end gap-1 min-[351px]:order-0 min-[351px]:self-center">
       <a
         href="#"
         data-slot="button"
@@ -102,7 +102,10 @@ export const NotificationCard = ({
       >
         <div data-slot="card-content" className="p-5 sm:p-6">
           <ul className="divide-border-subtle divide-y [&>li:first-child]:pt-0 [&>li:last-child]:pb-0">
-            <li className="flex items-start gap-3 py-3">
+            {/* At 350px and narrower the text takes the full width and the
+                bell and Open wrap to a row beneath it, the bell at the start
+                and Open at the end. */}
+            <li className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 py-3 min-[351px]:flex-nowrap min-[351px]:items-start min-[351px]:justify-start">
               <NotificationIcon unread={notification.unread} />
               <NotificationText notification={notification} />
               <OpenButton notification={notification} onOpen={onOpen} />

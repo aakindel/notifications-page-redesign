@@ -138,6 +138,10 @@ interface SheetContentProps
     React.ComponentProps<typeof SheetPrimitive.Popup>,
     VariantProps<typeof sheetVariants> {
   showCloseButton?: boolean;
+  /* where the sheet mounts, e.g. a themed root whose tokens it needs */
+  portalContainer?: React.ComponentProps<
+    typeof SheetPrimitive.Portal
+  >["container"];
 }
 
 const SheetContent = ({
@@ -146,10 +150,11 @@ const SheetContent = ({
   className,
   children,
   showCloseButton = true,
+  portalContainer,
   ...props
 }: SheetContentProps) => {
   return (
-    <SheetPortal>
+    <SheetPortal container={portalContainer}>
       <SheetOverlay />
       <SheetPrimitive.Popup
         ref={ref}

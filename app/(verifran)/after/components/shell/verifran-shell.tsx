@@ -5,7 +5,6 @@ import { PanelLeft } from "lucide-react";
 import { cn } from "@/utils";
 import { shellButtonBase } from "./shell-button";
 import { SidebarPanel } from "./sidebar-panel";
-import { SmallScreenNotice } from "./small-screen-notice";
 import { TopBar } from "./top-bar";
 
 const CollapseButton = ({ onToggle }: { onToggle: () => void }) => {
@@ -27,7 +26,8 @@ const CollapseButton = ({ onToggle }: { onToggle: () => void }) => {
 };
 
 /* The after page's copy of the live Verifran shell: a collapsible desktop
-   sidebar and the top bar. */
+   sidebar, a sheet sidebar below md and the top bar. The open groups are
+   shared, so the sheet shows the same groups as the desktop sidebar. */
 export const VerifranShell = ({ children }: { children: React.ReactNode }) => {
   const [collapsed, setCollapsed] = useState(false);
   const [closedGroups, setClosedGroups] = useState<string[]>([]);
@@ -43,10 +43,9 @@ export const VerifranShell = ({ children }: { children: React.ReactNode }) => {
 
   return (
     <div className="verifran-root" ref={setRoot}>
-      <SmallScreenNotice />
       <div
         data-slot="sidebar-wrapper"
-        className="group/sidebar-wrapper hidden min-h-svh w-full min-[1180px]:flex"
+        className="group/sidebar-wrapper flex min-h-svh w-full"
         style={
           {
             "--sidebar-width": "17.5rem",
@@ -91,7 +90,11 @@ export const VerifranShell = ({ children }: { children: React.ReactNode }) => {
         >
           <div className="flex min-w-0 flex-1 items-start">
             <div className="flex min-w-0 flex-1 flex-col self-stretch">
-              <TopBar />
+              <TopBar
+                closedGroups={closedGroups}
+                toggleGroup={toggleGroup}
+                portalContainer={root}
+              />
               <div className="min-w-0 flex-1">{children}</div>
             </div>
           </div>
