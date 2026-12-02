@@ -51,6 +51,8 @@ const SidebarHeader = ({ action }: { action: React.ReactNode }) => {
   );
 };
 
+// Group labels sit a step dimmer than the links' 70% text, like Notion's
+// section headers.
 const SidebarGroupLabel = ({
   title,
   open,
@@ -66,7 +68,7 @@ const SidebarGroupLabel = ({
       aria-expanded={open}
       data-slot="sidebar-group-label"
       data-sidebar="group-label"
-      className="text-2xs tracking-eyebrow text-sidebar-foreground/70 ring-sidebar-ring duration-normal hover:text-sidebar-foreground/70 focus-visible:text-sidebar-foreground/70 flex h-7 w-full shrink-0 items-center justify-between rounded-sm px-3 font-semibold uppercase outline-2 outline-offset-2 outline-transparent transition-[margin,opacity] ease-linear group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0"
+      className="text-2xs tracking-eyebrow text-sidebar-foreground/50 ring-sidebar-ring duration-normal hover:text-sidebar-foreground/50 focus-visible:text-sidebar-foreground/50 flex h-7 w-full shrink-0 items-center justify-between rounded-sm px-3 font-semibold uppercase outline-2 outline-offset-2 outline-transparent transition-[margin,opacity] ease-linear group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0"
       onClick={onToggle}
     >
       <span>{title}</span>
