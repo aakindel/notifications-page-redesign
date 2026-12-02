@@ -3,6 +3,24 @@ import { cn } from "@/utils";
 import { notificationButtonBase } from "./notification-button";
 import { type Notification } from "./notifications-data";
 
+/* The date heading sits above its card, with the card header's padding and
+   type. */
+const DateHeading = ({ children }: { children: string }) => {
+  return (
+    <div className="flex flex-wrap items-start justify-between gap-4 px-5 py-5 sm:px-6">
+      <div className="min-w-0 flex-1">
+        <div
+          role="heading"
+          aria-level={2}
+          className="tracking-heading text-card-foreground text-base leading-snug font-semibold"
+        >
+          {children}
+        </div>
+      </div>
+    </div>
+  );
+};
+
 const NotificationIcon = ({ unread }: { unread: boolean }) => {
   return (
     <span
@@ -76,34 +94,22 @@ export const NotificationCard = ({
   onOpen: (id: string) => void;
 }) => {
   return (
-    <div
-      data-slot="card"
-      className="rounded-card border-border/70 bg-card text-card-foreground shadow-card flex min-w-0 flex-col border"
-    >
+    <section className="flex flex-col">
+      <DateHeading>{notification.day}</DateHeading>
       <div
-        data-slot="card-header"
-        className="border-border-subtle flex flex-wrap items-start justify-between gap-4 border-b px-5 py-5 sm:px-6"
+        data-slot="card"
+        className="rounded-card border-border/70 bg-card text-card-foreground shadow-card flex min-w-0 flex-col border"
       >
-        <div className="min-w-0 flex-1">
-          <div
-            data-slot="card-title"
-            role="heading"
-            aria-level={2}
-            className="tracking-heading text-card-foreground text-base leading-snug font-semibold"
-          >
-            {notification.day}
-          </div>
+        <div data-slot="card-content" className="p-5 sm:p-6">
+          <ul className="divide-border-subtle divide-y [&>li:first-child]:pt-0 [&>li:last-child]:pb-0">
+            <li className="flex items-start gap-3 py-3">
+              <NotificationIcon unread={notification.unread} />
+              <NotificationText notification={notification} />
+              <OpenButton notification={notification} onOpen={onOpen} />
+            </li>
+          </ul>
         </div>
       </div>
-      <div data-slot="card-content" className="p-5 sm:p-6">
-        <ul className="divide-border-subtle divide-y [&>li:first-child]:pt-0 [&>li:last-child]:pb-0">
-          <li className="flex items-start gap-3 py-3">
-            <NotificationIcon unread={notification.unread} />
-            <NotificationText notification={notification} />
-            <OpenButton notification={notification} onOpen={onOpen} />
-          </li>
-        </ul>
-      </div>
-    </div>
+    </section>
   );
 };
