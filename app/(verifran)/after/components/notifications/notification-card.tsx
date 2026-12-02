@@ -60,7 +60,7 @@ const NotificationText = ({
 };
 
 const OpenButton = ({
-  notification: { id, date },
+  notification: { id },
   onOpen,
 }: {
   notification: Notification;
@@ -68,9 +68,6 @@ const OpenButton = ({
 }) => {
   return (
     <div className="flex shrink-0 flex-col items-end gap-1">
-      <span className="text-muted-foreground font-mono text-xs tabular-nums">
-        {date}
-      </span>
       <a
         href="#"
         data-slot="button"
