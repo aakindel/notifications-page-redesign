@@ -42,7 +42,7 @@ export const NotificationsHeader = ({
             )}
             onClick={onMarkAllRead}
           >
-            Mark all read
+            Mark all as read
           </button>
         </div>
       </ConditionalRender>
