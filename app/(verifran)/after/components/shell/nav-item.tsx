@@ -48,7 +48,10 @@ const NavItemTooltip = ({
 
 // In v4, hover: outranks data-active:, so the data-active:hover: classes keep
 // the live active colors under the pointer. focus-visible:ring-offset-0 clears
-// the 1px offset that the project's reset gives every focused link.
+// the 1px offset that the project's reset gives every focused link. The
+// link's hit area grows 2px up and down to cover the menu's 4px gap, so the
+// pointer never drops out of hover between items. It has no overflow-hidden,
+// which would clip that area.
 export const NavItem = ({
   link: { label, description, icon: Icon },
   active,
@@ -81,7 +84,7 @@ export const NavItem = ({
               data-sidebar="menu-button"
               data-size="default"
               data-active={active ? "" : undefined}
-              className="peer/menu-button group/menu-button h-control rounded-control text-sidebar-foreground/70 ring-sidebar-ring hover:bg-sidebar-accent/40 hover:text-sidebar-foreground active:bg-sidebar-accent active:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground data-active:hover:bg-sidebar-accent data-active:hover:text-sidebar-accent-foreground data-[active=true]:text-sidebar-accent-foreground data-[active=true]:[&_svg]:text-sidebar-accent-foreground [&_svg]:size-icon-sm relative flex w-full items-center gap-2 overflow-hidden px-3 py-1.5 text-left text-sm outline-2 outline-offset-2 outline-transparent transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:size-9! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-2! group-data-[collapsible=icon]:px-0! focus-visible:ring-2 focus-visible:ring-offset-0 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-active:font-medium data-[active=true]:bg-transparent [&_svg]:shrink-0 [&>span:last-child]:truncate"
+              className="peer/menu-button group/menu-button h-control rounded-control text-sidebar-foreground/70 ring-sidebar-ring hover:bg-sidebar-accent/40 hover:text-sidebar-foreground active:bg-sidebar-accent active:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground data-active:hover:bg-sidebar-accent data-active:hover:text-sidebar-accent-foreground data-[active=true]:text-sidebar-accent-foreground data-[active=true]:[&_svg]:text-sidebar-accent-foreground [&_svg]:size-icon-sm hit-area-y-0.5 relative flex w-full items-center gap-2 px-3 py-1.5 text-left text-sm outline-2 outline-offset-2 outline-transparent transition-[width,height,padding] group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-data-[collapsible=icon]:mx-auto group-data-[collapsible=icon]:size-9! group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-2! group-data-[collapsible=icon]:px-0! focus-visible:ring-2 focus-visible:ring-offset-0 disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-active:font-medium data-[active=true]:bg-transparent [&_svg]:shrink-0 [&>span:last-child]:truncate"
             />
           }
         >

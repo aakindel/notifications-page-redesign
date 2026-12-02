@@ -3,6 +3,7 @@
 @import "./reset.css";
 @import "./variables.css";
 @import "./utilities.css";
+@import "./hit-area.css";
 @import "./scroll-fade.css";
 @import "./sidebar-scroll-fade.css";
 @import "./layout.css";
