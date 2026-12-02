@@ -8,7 +8,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     <ThemeProvider
       disableTransitionOnChange
       attribute="class"
-      defaultTheme={process.env.NODE_ENV === "development" ? "dark" : undefined}
+      forcedTheme="light"
     >
       {children}
     </ThemeProvider>

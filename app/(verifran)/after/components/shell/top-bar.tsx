@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { PanelLeft, Search, X } from "lucide-react";
 import { cn } from "@/utils";
+import { useIsMobile } from "@/hooks/use-is-mobile";
 import {
   Sheet,
   SheetClose,
@@ -25,6 +26,13 @@ const MobileSidebar = ({
   portalContainer: HTMLElement | null;
 }) => {
   const [open, setOpen] = useState(false);
+  const { isMobile } = useIsMobile();
+
+  // Widening past md hides the popup but not its modal backdrop, which
+  // would keep blocking the desktop page, so close the sheet instead.
+  useEffect(() => {
+    if (!isMobile) setOpen(false);
+  }, [isMobile]);
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
