@@ -95,7 +95,8 @@ export const NotificationCard = ({
       <DateHeading>{notification.day}</DateHeading>
       <div
         data-slot="card"
-        className="rounded-card border-border/70 bg-card text-card-foreground shadow-card flex min-w-0 flex-col border"
+        data-unread={notification.unread}
+        className="rounded-card border-border/70 bg-card text-card-foreground shadow-card data-[unread=true]:bg-brand-green/4 flex min-w-0 flex-col border"
       >
         <div data-slot="card-content" className="p-5 sm:p-6">
           <ul className="divide-border-subtle divide-y [&>li:first-child]:pt-0 [&>li:last-child]:pb-0">
