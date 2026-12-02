@@ -16,7 +16,7 @@ const CollapseButton = ({ onToggle }: { onToggle: () => void }) => {
       data-sidebar="trigger"
       className={cn(
         shellButtonBase,
-        "group-data-[collapsible=icon]:size-control-lg rounded-control text-sidebar-foreground/60 hover:bg-sidebar-accent/40 hover:text-sidebar-foreground size-9 justify-center gap-2 border-transparent p-0 text-sm font-semibold"
+        "rounded-control text-sidebar-foreground/60 hover:bg-sidebar-accent/40 hover:text-sidebar-foreground size-9 justify-center gap-2 border-transparent p-0 text-sm font-semibold"
       )}
       onClick={onToggle}
     >
