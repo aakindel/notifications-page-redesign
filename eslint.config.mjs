@@ -70,6 +70,16 @@ const eslintConfig = defineConfig([
     },
   },
   ...policy.overrides,
+  {
+    // The Verifran shell and before and after pages copy the live page's
+    // markup, so their elements carry its inline Tailwind classes.
+    files: ["app/(verifran)/before/**", "app/(verifran)/after/**"],
+    rules: {
+      "shadcn/no-restyle": "off",
+      "shadcn/no-arbitrary-values": "off",
+      "shadcn/no-raw-colors": "off",
+    },
+  },
 ]);
 
 export default eslintConfig;

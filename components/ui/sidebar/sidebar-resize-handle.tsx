@@ -8,8 +8,6 @@ import {
 
 export type SidebarResizeHandleVariant = "default" | "highlight";
 
-export type SidebarResizeHandleLayer = "default" | "above-topbar";
-
 type SidebarResizeHandleProps = {
   sidebarSide: "left" | "right";
   sidebarId?: string;
@@ -21,7 +19,6 @@ type SidebarResizeHandleProps = {
   isFloating?: boolean;
   variant?: SidebarResizeHandleVariant;
   insetDirection?: "left" | "right";
-  layer?: SidebarResizeHandleLayer;
 };
 
 const TOOLTIP_VIEWPORT_PADDING = 8;
@@ -41,7 +38,6 @@ export const SidebarResizeHandle = ({
   isFloating = false,
   variant = "default",
   insetDirection,
-  layer = "default",
 }: SidebarResizeHandleProps) => {
   const handleRef = useRef<HTMLDivElement>(null);
   const tooltipPointerClientYRef = useRef<number | null>(null);
@@ -58,10 +54,6 @@ export const SidebarResizeHandle = ({
   const tooltipDelayDuration = 100;
   const tooltipHeightOffset = 15;
   const isHighlight = variant === "highlight";
-  /* "above-topbar" clears a z-55 topbar (one that sits over z-50 popovers).
-     While a backdrop is open (body[data-scroll-locked]) the handle and its
-     tooltip drop back to their defaults, so overlays still cover them. */
-  const isAboveTopbar = layer === "above-topbar";
   const shouldHideTooltip = !isSidebarExpanded || isMobileOrNonHoverDevice;
 
   const resizeHitAreaWidth = 7;
@@ -284,8 +276,7 @@ export const SidebarResizeHandle = ({
             ref={handleRef}
             data-testid="sidebar-resize-handle"
             className={cn(
-              "fixed top-0 bottom-0 block h-full cursor-col-resize touch-none",
-              isAboveTopbar ? "z-60 in-data-scroll-locked:z-35" : "z-35",
+              "fixed top-0 bottom-0 z-35 block h-full cursor-col-resize touch-none",
               "after:pointer-events-none after:absolute after:left-[calc(50%-var(--sidebar-resize-handle-width)/2)] after:w-(--sidebar-resize-handle-width) after:opacity-0 after:transition-opacity after:content-['']",
               "hover:after:opacity-100",
               "after:duration-150",
@@ -333,9 +324,6 @@ export const SidebarResizeHandle = ({
         }}
         collisionPadding={TOOLTIP_VIEWPORT_PADDING}
         positionMethod="fixed"
-        positionerClassName={
-          isAboveTopbar ? "z-60 in-data-scroll-locked:z-50" : undefined
-        }
         hidden={shouldHideTooltip}
       >
         <p className="text-center text-xs">Drag to Resize</p>

@@ -4,6 +4,7 @@
 @import "./variables.css";
 @import "./utilities.css";
 @import "./layout.css";
+@import "../(verifran)/verifran.css";
 
 /* https://tailwindcss.com/docs/dark-mode#toggling-dark-mode-manually :
    use .dark class (instead of prefers-color-scheme) to toggle dark mode */

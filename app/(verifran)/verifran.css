@@ -1,0 +1,200 @@
+/* Verifran's styles: its fonts, the live page's Tailwind tokens, and the
+   .verifran-root scope that the shell renders. app/styles/globals.css imports
+   this file because Tailwind only registers @theme tokens and @utility rules
+   from its own import graph, which CSS modules are not part of. Colors read
+   variables that .verifran-root sets, so they only resolve inside the
+   Verifran shell. */
+@theme inline {
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-border-subtle: var(--border-subtle);
+  --color-ring: var(--ring);
+  --color-brand-green: var(--brand-green);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-strong-hover: var(--accent-strong-hover);
+  --color-tone-slate: var(--tone-slate);
+  --color-tone-slate-soft: var(--tone-slate-soft);
+  --color-tone-blue: var(--tone-blue);
+  --color-tone-blue-soft: var(--tone-blue-soft);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-input: var(--input);
+  --color-border-strong: var(--border-strong);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@theme {
+  /* The live page uses Tailwind v3's default radii, so its rounded,
+     rounded-md and rounded-lg are 4px, 6px and 8px. Here those sizes are
+     rounded-xs, rounded-sm and rounded-md. */
+  --radius-card: 0.625rem;
+  --radius-control: 0.625rem;
+  --radius-button: 0.625rem;
+  --radius-dialog: 1rem;
+  /* The live card's shadow-card variable is unset, so its shadow-sm paints.
+     This is that shadow-sm value. */
+  --shadow-card:
+    0 1px 2px -1px hsl(150 26.9231% 10.1961% / 0.04),
+    0 1px 1px 0 hsl(150 26.9231% 10.1961% / 0.025);
+  --shadow-pop:
+    inset 0 1px 0 0 rgb(255 255 255 / 0.55),
+    0 2px 6px -2px hsl(150 26.9231% 10.1961% / 0.05),
+    0 4px 16px -4px hsl(150 26.9231% 10.1961% / 0.09);
+  --shadow-well: inset 0 1px 2px hsl(150 26.9231% 10.1961% / 0.06);
+  --shadow-focus: 0 0 0 3px hsl(155.625 100% 18.8235% / 0.14);
+  --shadow-surface:
+    0 1px 2px -1px hsl(150 26.9231% 10.1961% / 0.07),
+    0 4px 10px -3px hsl(150 26.9231% 10.1961% / 0.08),
+    0 14px 28px -10px hsl(150 26.9231% 10.1961% / 0.07);
+  --spacing-control-sm: 36px;
+  --spacing-control: 40px;
+  --spacing-control-lg: 44px;
+  --spacing-icon-sm: 18px;
+  --spacing-icon: 24px;
+  --spacing-card: 20px;
+  --spacing-page-x: 32px;
+  --spacing-page-y: 32px;
+  --container-content: 1280px;
+  --text-eyebrow: 12px;
+  --text-eyebrow--line-height: 1.4;
+  --text-eyebrow--letter-spacing: 0.04em;
+  --text-eyebrow--font-weight: 500;
+  --text-h2: 32px;
+  --text-h2--line-height: 1.2;
+  --text-h2--letter-spacing: -0.014em;
+  --text-h2--font-weight: 600;
+  --text-h4: 18px;
+  --text-h4--line-height: 1.4;
+  --text-h4--font-weight: 600;
+  --text-body: 16px;
+  --text-body--line-height: 1.55;
+  --text-body--font-weight: 400;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 1.5;
+  --text-body-sm--font-weight: 400;
+  --text-2xs: 12px;
+  --text-2xs--line-height: 16px;
+  --tracking-heading: -0.014em;
+  --tracking-eyebrow: 0.04em;
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@utility duration-fast {
+  --tw-duration: 150ms;
+  transition-duration: 150ms;
+}
+
+@utility duration-normal {
+  --tw-duration: 200ms;
+  transition-duration: 200ms;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@font-face {
+  font-family: VerifranInter;
+  src: url("./assets/inter-latin-400-normal-C38fXH4l.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: VerifranInter;
+  src: url("./assets/inter-latin-500-normal-Cerq10X2.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: VerifranInter;
+  src: url("./assets/inter-latin-600-normal-LgqL8muc.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+.verifran-root {
+  color-scheme: light;
+  height: 100%;
+  overflow-y: auto;
+  background: #fff;
+  color: #13211a;
+  font:
+    400 16px/1.5 VerifranInter,
+    Inter,
+    system-ui,
+    -apple-system,
+    sans-serif;
+  letter-spacing: normal;
+  -webkit-font-smoothing: antialiased;
+
+  /* Values for the tokens registered above. The shell's and pages' Tailwind
+     classes read them, and the overrides keep project tokens on Verifran's
+     palette inside the shell. */
+  --card: #fff;
+  --card-foreground: #13211a;
+  --border: #e4e8e4;
+  --border-subtle: hsl(120 8% 93.5%);
+  --ring: hsl(155.625 100% 18.8235%);
+  --brand-green: #006039;
+  --accent-strong: #006039;
+  --accent-strong-hover: hsl(155.844 100% 15.098%);
+  --tone-slate: hsl(136 5% 44%);
+  --tone-slate-soft: hsl(100 17.6471% 96.6667%);
+  --background: #fff;
+  --foreground: #13211a;
+  --muted: hsl(100 17.6471% 96.6667%);
+  --muted-foreground: hsl(136 5% 44%);
+  --secondary: hsl(141 61% 89%);
+  --primary: #006039;
+  --primary-foreground: #fff;
+  --secondary-foreground: hsl(148 65% 24%);
+  --input: hsl(120 8% 88%);
+  --border-strong: hsl(120 8% 83%);
+  --tone-blue: hsl(213.2 63.9% 48.8%);
+  --tone-blue-soft: hsl(218.8 100% 96.7%);
+  --sidebar: hsl(152 46% 8%);
+  --sidebar-foreground: #f5f5f5;
+  --sidebar-accent: hsl(150 40% 16%);
+  --sidebar-accent-foreground: hsl(137 56% 54%);
+  --sidebar-border: hsl(146 47% 16%);
+  --sidebar-ring: hsl(145 68% 37%);
+  /* The live page's mono font is its sans font. Preflight styles kbd with
+     --default-mono-font-family, which resolves at :root, so set both. */
+  --font-mono: VerifranInter, Inter, system-ui, -apple-system, sans-serif;
+  --default-mono-font-family: var(--font-mono);
+}
+/* Element defaults sit in the base layer so the pages' Tailwind utilities can
+   override them. */
+@layer base {
+  .verifran-root *,
+  .verifran-root *::before,
+  .verifran-root *::after {
+    box-sizing: border-box;
+    border-color: #e4e8e4;
+  }
+  .verifran-root button,
+  .verifran-root input {
+    font-family: inherit;
+    letter-spacing: normal;
+  }
+  .verifran-root a {
+    text-decoration: none;
+  }
+  .verifran-root button,
+  .verifran-root a,
+  .verifran-root input {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+  }
+}

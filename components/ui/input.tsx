@@ -11,9 +11,8 @@ export type InputComponentProps = Omit<
 > & {
   // UPDATE: shadcn-ui/lint update (new compact variant)
   /* Compact filter fields: smaller radius and padding than the aligned sizes.
-     Filter: an inline filter value field, default size with the compact radius.
-     Small: the height of a small Button, with the compact radius. */
-  variant?: "default" | "compact" | "filter" | "small";
+     Filter: an inline filter value field, default size with the compact radius. */
+  variant?: "default" | "compact" | "filter";
   shouldHideInvalidStyles?: boolean;
 };
 
@@ -21,14 +20,12 @@ const INPUT_SPACING_GROUPS = {
   default: "$input-default",
   compact: "$input-compact",
   filter: "$input-default",
-  small: "$input-small",
 } as const;
 
 const INPUT_RADIUS_TOKENS = {
   default: "$core-radius",
   compact: "$compact-radius",
   filter: "$compact-radius",
-  small: "$compact-radius",
 } as const;
 
 const Input = ({

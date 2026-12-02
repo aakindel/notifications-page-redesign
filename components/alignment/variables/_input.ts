@@ -28,14 +28,6 @@ export const INPUT_VARIABLE_GROUP_CLASSES = {
     "ui-input-leading": "[--ui-input-leading:var(--core-default-leading)]",
     "ui-input-gap": "[--ui-input-gap:var(--core-default-gap)]",
   },
-  /* small field, the height of a small button: py-1.25 + leading-5 + 1px
-     borders = h-8, 8px horizontal */
-  "$input-small": {
-    "ui-input-py": "[--ui-input-py:--spacing(1.25)]",
-    "ui-input-px": "[--ui-input-px:--spacing(2)]",
-    "ui-input-leading": "[--ui-input-leading:--spacing(5)]",
-    "ui-input-gap": "[--ui-input-gap:var(--core-default-gap)]",
-  },
   /* dashboard compact filter field: py-1 + default leading, 8px horizontal */
   "$input-compact": {
     "ui-input-py": "[--ui-input-py:--spacing(1)]",
@@ -72,7 +64,6 @@ export const INPUT_VARIABLE_GROUP_CLASSES = {
   },
 } as const satisfies {
   "$input-default": InputSpacingGroup;
-  "$input-small": InputSpacingGroup;
   "$input-compact": InputSpacingGroup;
   "$input-icon-default": InputIconGroup;
   "$input-icon-button": InputIconGroup;

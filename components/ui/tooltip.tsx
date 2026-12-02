@@ -62,7 +62,6 @@ const TooltipContent = ({
   side,
   sticky,
   portalContainer,
-  positionerClassName,
   ...props
 }: React.ComponentProps<typeof TooltipPrimitive.Popup> & {
   /* mounts the popup inside this element instead of the body, e.g. when the
@@ -70,8 +69,6 @@ const TooltipContent = ({
   portalContainer?: React.ComponentProps<
     typeof TooltipPrimitive.Portal
   >["container"];
-  /* layers the positioner, e.g. above a topbar that sits over z-50 popovers */
-  positionerClassName?: string;
 } & Pick<
     React.ComponentProps<typeof TooltipPrimitive.Positioner>,
     | "align"
@@ -98,7 +95,7 @@ const TooltipContent = ({
         side={side}
         sideOffset={sideOffset}
         sticky={sticky}
-        className={cn("isolate z-50 outline-none", positionerClassName)}
+        className="isolate z-50 outline-none"
       >
         <TooltipPrimitive.Popup
           // ref used for SidebarResizeHandle tooltip

@@ -55,7 +55,6 @@ import { Icons } from "@/components/icons";
 import { DEFAULT_SIDEBAR_WIDTH } from "@/app/constants";
 import {
   SidebarResizeHandle,
-  type SidebarResizeHandleLayer,
   type SidebarResizeHandleVariant,
 } from "./sidebar-resize-handle";
 
@@ -631,7 +630,6 @@ const Sidebar = ({
   resizeHandleOffset = 0,
   isSidebarResizable = true,
   resizeHandleVariant = "default",
-  resizeHandleLayer = "default",
   ...props
 }: React.ComponentProps<"div"> & {
   side?: SidebarSide;
@@ -641,7 +639,6 @@ const Sidebar = ({
   resizeHandleOffset?: number;
   isSidebarResizable?: boolean;
   resizeHandleVariant?: SidebarResizeHandleVariant;
-  resizeHandleLayer?: SidebarResizeHandleLayer;
 }) => {
   const {
     isMobile,
@@ -821,7 +818,6 @@ const Sidebar = ({
           isFloating={variant === "floating"}
           variant={resizeHandleVariant}
           insetDirection={variant === "inset" ? side : undefined}
-          layer={resizeHandleLayer}
         />
       </ConditionalRender>
     </React.Fragment>
