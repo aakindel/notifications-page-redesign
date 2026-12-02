@@ -17,14 +17,19 @@ import { shellButtonBase } from "./shell-button";
 const browserFocus =
   "focus-visible:outline-offset-1 focus-visible:[box-shadow:none] focus-visible:[outline:auto_1px_-webkit-focus-ring-color]";
 
+// Alignment in this after copy: the sidebar header is 64px tall so its row
+// centers at 32px, the same as the top header's controls.
+
 const SidebarHeader = ({ action }: { action: React.ReactNode }) => {
   return (
     <div
       data-slot="sidebar-header"
       data-sidebar="header"
-      className="flex min-h-23.25 flex-row items-center justify-between gap-1 p-2 px-5 pt-9 pb-2 group-data-[collapsible=icon]:min-h-0 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0 group-data-[collapsible=icon]:pt-6"
+      className="flex h-16 shrink-0 flex-row items-center justify-between gap-1 px-5 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:px-0"
     >
-      <div className="group-data-[collapsible=icon]:hidden">
+      {/* flex drops the line box that left space under the logo and pushed
+          it 3px above the toggle's center. */}
+      <div className="flex group-data-[collapsible=icon]:hidden">
         <a
           href="#"
           className={cn(
