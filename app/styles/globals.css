@@ -3,6 +3,8 @@
 @import "./reset.css";
 @import "./variables.css";
 @import "./utilities.css";
+@import "./scroll-fade.css";
+@import "./sidebar-scroll-fade.css";
 @import "./layout.css";
 @import "../(verifran)/verifran.css";
 

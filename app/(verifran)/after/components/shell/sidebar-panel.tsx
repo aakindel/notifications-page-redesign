@@ -233,10 +233,13 @@ export const SidebarPanel = ({
       className="bg-sidebar flex size-full flex-col"
     >
       <SidebarHeader action={headerAction} />
+      {/* The top edge fades out once the nav scrolls, growing on Linear's
+          eased curve, so items slide under the header instead of being cut
+          off. */}
       <nav
         data-slot="sidebar-content"
         data-sidebar="content"
-        className="no-scrollbar flex min-h-0 flex-1 flex-col gap-0 overflow-auto pt-1 group-data-[collapsible=icon]:overflow-hidden"
+        className="no-scrollbar sidebar-scroll-fade flex min-h-0 flex-1 flex-col gap-0 overflow-auto pt-1 group-data-[collapsible=icon]:overflow-hidden"
       >
         {navigation.map((group) => (
           // The reference opens tooltips after 700ms, or at once when
