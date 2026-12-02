@@ -52,20 +52,24 @@ const SidebarHeader = ({ action }: { action: React.ReactNode }) => {
 };
 
 // Group labels sit a step dimmer than the links' 70% text, like Notion's
-// section headers.
+// section headers. The collapsed sidebar fades the label out, so inert keeps
+// it out of the tab order and the accessibility tree too.
 const SidebarGroupLabel = ({
   title,
   open,
+  collapsed,
   onToggle,
 }: {
   title: string;
   open: boolean;
+  collapsed: boolean;
   onToggle: () => void;
 }) => {
   return (
     <button
       type="button"
       aria-expanded={open}
+      inert={collapsed}
       data-slot="sidebar-group-label"
       data-sidebar="group-label"
       className="text-2xs tracking-eyebrow text-sidebar-foreground/50 ring-sidebar-ring duration-normal hover:bg-sidebar-accent/40 hover:text-sidebar-foreground/50 focus-visible:text-sidebar-foreground/50 flex h-7 w-full shrink-0 items-center justify-between rounded-sm px-3 font-semibold uppercase outline-2 outline-offset-2 outline-transparent transition-[margin,opacity] ease-linear group-data-[collapsible=icon]:-mt-8 group-data-[collapsible=icon]:opacity-0 focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0"
@@ -116,7 +120,12 @@ const SidebarGroup = ({
       data-sidebar="group"
       className="relative flex w-full min-w-0 flex-col px-2 py-1.5"
     >
-      <SidebarGroupLabel title={group.title} open={open} onToggle={onToggle} />
+      <SidebarGroupLabel
+        title={group.title}
+        open={open}
+        collapsed={collapsed}
+        onToggle={onToggle}
+      />
       <ConditionalRender condition={!!group.hasQrAction}>
         <QrAction />
       </ConditionalRender>
